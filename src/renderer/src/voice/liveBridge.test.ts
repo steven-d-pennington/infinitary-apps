@@ -101,7 +101,7 @@ it("detaches immediately on hang-up even with a task lookup and a second delegat
   bridge.delegate("a", 120);
   await vi.advanceTimersByTimeAsync(600);
   event({ type: "user_turn", text: "a", askId: "ask1" });
-  event({ type: "task_finished", taskId: "linked", status: "done" });
+  event({ type: "task_finished", taskId: "linked", status: "completed" });
   bridge.fragment("user", "b", 130, 210);
   bridge.delegate("b", 230);
   bridge.dispose();
@@ -110,4 +110,24 @@ it("detaches immediately on hang-up even with a task lookup and a second delegat
   expect(send).toHaveBeenCalledTimes(1);
   expect(off).toHaveBeenCalledTimes(2);
   expect(update.mock.calls.filter(([kind]) => kind === "commentary")).toEqual([]);
+});
+
+it("announces completion only for work linked to a spoken request and suppresses repeats", async () => {
+  const { bridge, event, update } = call();
+  bridge.fragment("user", "Review the form", 0, 140);
+  bridge.delegate("first", 150);
+  await vi.advanceTimersByTimeAsync(600);
+  event({ type: "user_turn", text: "Review the form", askId: "ask1" });
+  for (const taskId of ["other", "linked", "linked"]) {
+    event({ type: "task_finished", taskId, status: "completed", title: "Review" });
+  }
+  await vi.advanceTimersByTimeAsync(0);
+  expect(update.mock.calls.filter(([kind]) => kind === "commentary")).toEqual([
+    [
+      "commentary",
+      "first",
+      JSON.stringify({ event: "task_finished", title: "Review", status: "completed" }),
+    ],
+  ]);
+  bridge.dispose();
 });
