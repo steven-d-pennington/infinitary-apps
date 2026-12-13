@@ -192997,6 +192997,285 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Working…`;
   }
+  function shellLiveAdd() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة إلى المسودة`;
+      case "de":
+        return `Zum Entwurf hinzufügen`;
+      case "es":
+        return `Añadir al borrador`;
+      case "fr":
+        return `Ajouter au brouillon`;
+      case "ja":
+        return `下書きに追加`;
+      case "ko":
+        return `초안에 추가`;
+      case "pt-BR":
+        return `Adicionar ao rascunho`;
+      case "ru":
+        return `Добавить в черновик`;
+      case "vi":
+        return `Thêm vào bản nháp`;
+      case "zh-Hans":
+        return `添加到草稿`;
+      case "zh-Hant":
+        return `加入草稿`;
+      case "en-XA":
+        return `[Åðð ţö ðŕáƒţ ~~~~]`;
+      case "ar-XB":
+        return `‮Add to draft‬`;
+    }
+    return `Add to draft`;
+  }
+  function shellLiveConsent() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تستقبل OpenAI صوت الميكروفون وتحسب التكلفة حسب الوقت بما فيه وقت الاتصال. بعد المكالمة يمكنك إضافة كلامك إلى المسودة لمراجعته. لا يُرسل شيء تلقائيًا إلى الطاقم.`;
+      case "de":
+        return `OpenAI erhält den Mikrofonton und rechnet nach Zeit ab, einschließlich Verbindungsaufbau. Danach kannst du deine Worte zum Entwurf hinzufügen und prüfen. Nichts geht automatisch an die Crew.`;
+      case "es":
+        return `OpenAI recibe el audio del micrófono y cobra por tiempo, incluida la conexión inicial. Después puedes añadir tus palabras al borrador para revisarlas. No se envía nada al equipo automáticamente.`;
+      case "fr":
+        return `OpenAI reçoit le son du micro et facture la durée, connexion comprise. Après l’appel, vous pouvez ajouter vos propos au brouillon et les relire. Aucun envoi automatique à l’équipage.`;
+      case "ja":
+        return `マイクの音声が OpenAI に送られ、接続準備を含む時間に応じて課金されます。通話後に自分の発言を下書きに追加して確認できます。クルーへの自動送信はありません。`;
+      case "ko":
+        return `마이크 소리가 OpenAI로 전송되고 연결 준비를 포함한 시간에 따라 요금이 부과됩니다. 통화 후 내 말을 초안에 추가해 검토할 수 있습니다. 크루에게 자동 전송되지 않습니다.`;
+      case "pt-BR":
+        return `A OpenAI recebe o áudio do microfone e cobra por tempo, incluindo a conexão inicial. Depois, você pode adicionar suas palavras ao rascunho para revisar. Nada é enviado à equipe automaticamente.`;
+      case "ru":
+        return `OpenAI получает звук с микрофона и взимает плату за время, включая подключение. После разговора вы можете добавить свои слова в черновик и проверить их. Экипажу ничего не отправляется автоматически.`;
+      case "vi":
+        return `OpenAI nhận âm thanh từ micrô và tính phí theo thời gian, kể cả khi thiết lập kết nối. Sau cuộc gọi, bạn có thể thêm lời mình nói vào bản nháp để xem lại. Không có gì tự động gửi đến đội.`;
+      case "zh-Hans":
+        return `OpenAI 会接收麦克风音频并按时长收费，包括建立连接的时间。通话结束后，你可以将自己的话添加到草稿中并检查。系统不会自动发送给船员。`;
+      case "zh-Hant":
+        return `OpenAI 會接收麥克風音訊並按時間收費，包括建立連線的時間。通話結束後，你可以將自己的話加入草稿並檢查。系統不會自動傳送給船員。`;
+      case "en-XA":
+        return `[ÖþéñÅÎ ŕéçéîṽéš ýöûŕ ɱîçŕöþĥöñé áûðîö áñð ƀîļļš ƀý ţîɱé, îñçļûðîñĝ šéţûþ. Åƒţéŕ ţĥé çáļļ ýöû çáñ áðð ýöûŕ ŵöŕðš ţö ţĥé ðŕáƒţ ƒöŕ ŕéṽîéŵ. Ñöţĥîñĝ îš šéñţ ţö ýöûŕ çŕéŵ áûţöɱáţîçáļļý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮OpenAI receives your microphone audio and bills by time, including setup. After the call you can add your words to the draft for review. Nothing is sent to your crew automatically.‬`;
+    }
+    return `OpenAI receives your microphone audio and bills by time, including setup. After the call you can add your words to the draft for review. Nothing is sent to your crew automatically.`;
+  }
+  function shellLiveEnd() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إنهاء المكالمة`;
+      case "de":
+        return `Auflegen`;
+      case "es":
+        return `Colgar`;
+      case "fr":
+        return `Raccrocher`;
+      case "ja":
+        return `通話を終了`;
+      case "ko":
+        return `통화 종료`;
+      case "pt-BR":
+        return `Desligar`;
+      case "ru":
+        return `Завершить`;
+      case "vi":
+        return `Kết thúc`;
+      case "zh-Hans":
+        return `结束通话`;
+      case "zh-Hant":
+        return `結束通話`;
+      case "en-XA":
+        return `[Éñð çáļļ ~~~]`;
+      case "ar-XB":
+        return `‮End call‬`;
+    }
+    return `End call`;
+  }
+  function shellLiveEnded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهت المكالمة`;
+      case "de":
+        return `Anruf beendet`;
+      case "es":
+        return `Llamada finalizada`;
+      case "fr":
+        return `Appel terminé`;
+      case "ja":
+        return `通話が終了しました`;
+      case "ko":
+        return `통화 종료됨`;
+      case "pt-BR":
+        return `Chamada encerrada`;
+      case "ru":
+        return `Звонок завершён`;
+      case "vi":
+        return `Cuộc gọi đã kết thúc`;
+      case "zh-Hans":
+        return `通话已结束`;
+      case "zh-Hant":
+        return `通話已結束`;
+      case "en-XA":
+        return `[Çáļļ éñðéð ~~~~]`;
+      case "ar-XB":
+        return `‮Call ended‬`;
+    }
+    return `Call ended`;
+  }
+  function shellLiveError() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاتصال مقطوع أو غير متاح. تحقق من الشبكة وحدود OpenAI API.`;
+      case "de":
+        return `Keine Verbindung. Prüfe das Netzwerk und die Limits der OpenAI-API.`;
+      case "es":
+        return `Sin conexión. Revisa la red y los límites de la API de OpenAI.`;
+      case "fr":
+        return `Connexion impossible ou interrompue. Vérifiez le réseau et les limites de l’API OpenAI.`;
+      case "ja":
+        return `接続できません。ネットワークと OpenAI API の利用上限を確認してください。`;
+      case "ko":
+        return `연결할 수 없습니다. 네트워크와 OpenAI API 한도를 확인하세요.`;
+      case "pt-BR":
+        return `Sem conexão. Verifique a rede e os limites da API da OpenAI.`;
+      case "ru":
+        return `Нет соединения. Проверьте сеть и лимиты API OpenAI.`;
+      case "vi":
+        return `Mất kết nối hoặc không thể kết nối. Kiểm tra mạng và giới hạn API OpenAI.`;
+      case "zh-Hans":
+        return `连接中断或不可用。请检查网络和 OpenAI API 限额。`;
+      case "zh-Hant":
+        return `連線中斷或無法使用。請檢查網路和 OpenAI API 額度。`;
+      case "en-XA":
+        return `[Çöññéçţîöñ ļöšţ öŕ ûñáṽáîļáƀļé. Çĥéçķ ýöûŕ ñéţŵöŕķ áñð ÖþéñÅÎ ÅÞÎ ļîɱîţš. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Connection lost or unavailable. Check your network and OpenAI API limits.‬`;
+    }
+    return `Connection lost or unavailable. Check your network and OpenAI API limits.`;
+  }
+  function shellLiveKey() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعد التشغيل باستخدام start-live.sh ومفتاح OpenAI API صالح. تحقق من إمكانية الوصول إلى GPT-Live 1.1.`;
+      case "de":
+        return `Starte mit start-live.sh und einem gültigen OpenAI-API-Schlüssel neu. Prüfe den Zugriff auf GPT-Live 1.1.`;
+      case "es":
+        return `Reinicia con start-live.sh y una clave válida de la API de OpenAI. Comprueba el acceso a GPT-Live 1.1.`;
+      case "fr":
+        return `Relancez avec start-live.sh et une clé API OpenAI valide. Vérifiez l’accès à GPT-Live 1.1.`;
+      case "ja":
+        return `有効な OpenAI API キーを使って start-live.sh で再起動してください。GPT-Live 1.1 の利用権限を確認してください。`;
+      case "ko":
+        return `유효한 OpenAI API 키로 start-live.sh를 다시 실행하세요. GPT-Live 1.1 접근 권한을 확인하세요.`;
+      case "pt-BR":
+        return `Reinicie com start-live.sh e uma chave válida da API da OpenAI. Verifique o acesso ao GPT-Live 1.1.`;
+      case "ru":
+        return `Перезапустите через start-live.sh с действующим ключом API OpenAI. Проверьте доступ к GPT-Live 1.1.`;
+      case "vi":
+        return `Khởi động lại bằng start-live.sh với khóa API OpenAI hợp lệ. Kiểm tra quyền truy cập GPT-Live 1.1.`;
+      case "zh-Hans":
+        return `请使用有效的 OpenAI API 密钥通过 start-live.sh 重新启动，并检查 GPT-Live 1.1 的访问权限。`;
+      case "zh-Hant":
+        return `請使用有效的 OpenAI API 金鑰透過 start-live.sh 重新啟動，並檢查 GPT-Live 1.1 的存取權限。`;
+      case "en-XA":
+        return `[Ŕéšţáŕţ ŵîţĥ á ṽáļîð ÖþéñÅÎ ÅÞÎ ķéý ûšîñĝ šţáŕţ-ļîṽé.šĥ. Çĥéçķ áççéšš ţö ĜÞŢ-Ļîṽé 1.1. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Restart with a valid OpenAI API key using start-live.sh. Check access to GPT-Live 1.1.‬`;
+    }
+    return `Restart with a valid OpenAI API key using start-live.sh. Check access to GPT-Live 1.1.`;
+  }
+  function shellLiveListening() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الميكروفون قيد التشغيل`;
+      case "de":
+        return `Mikrofon an`;
+      case "es":
+        return `Micrófono activo`;
+      case "fr":
+        return `Micro activé`;
+      case "ja":
+        return `マイクがオンです`;
+      case "ko":
+        return `마이크 켜짐`;
+      case "pt-BR":
+        return `Microfone ligado`;
+      case "ru":
+        return `Микрофон включён`;
+      case "vi":
+        return `Micrô đang bật`;
+      case "zh-Hans":
+        return `麦克风已开启`;
+      case "zh-Hant":
+        return `麥克風已開啟`;
+      case "en-XA":
+        return `[Ṁîçŕöþĥöñé öñ ~~~~~]`;
+      case "ar-XB":
+        return `‮Microphone on‬`;
+    }
+    return `Microphone on`;
+  }
+  function shellLiveStart() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدء المكالمة`;
+      case "de":
+        return `Anrufen`;
+      case "es":
+        return `Iniciar llamada`;
+      case "fr":
+        return `Appeler`;
+      case "ja":
+        return `通話を開始`;
+      case "ko":
+        return `통화 시작`;
+      case "pt-BR":
+        return `Iniciar chamada`;
+      case "ru":
+        return `Позвонить`;
+      case "vi":
+        return `Bắt đầu gọi`;
+      case "zh-Hans":
+        return `开始通话`;
+      case "zh-Hant":
+        return `開始通話`;
+      case "en-XA":
+        return `[Šţáŕţ çáļļ ~~~~]`;
+      case "ar-XB":
+        return `‮Start call‬`;
+    }
+    return `Start call`;
+  }
+  function shellLiveTalk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التحدث مع GPT-Live`;
+      case "de":
+        return `Mit GPT-Live sprechen`;
+      case "es":
+        return `Hablar con GPT-Live`;
+      case "fr":
+        return `Parler avec GPT-Live`;
+      case "ja":
+        return `GPT-Live と話す`;
+      case "ko":
+        return `GPT-Live와 대화하기`;
+      case "pt-BR":
+        return `Falar com GPT-Live`;
+      case "ru":
+        return `Поговорить с GPT-Live`;
+      case "vi":
+        return `Trò chuyện với GPT-Live`;
+      case "zh-Hans":
+        return `与 GPT-Live 交谈`;
+      case "zh-Hant":
+        return `與 GPT-Live 交談`;
+      case "en-XA":
+        return `[Ţáļķ ŵîţĥ ĜÞŢ-Ļîṽé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Talk with GPT-Live‬`;
+    }
+    return `Talk with GPT-Live`;
+  }
   function shellMainMessageConnectFirst() {
     switch (currentLanguage()) {
       case "ar":
@@ -216989,6 +217268,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellLastTurnReverted,
     shellLastTurnRevertedUnread,
     shellLastTurnWorking,
+    shellLiveAdd,
+    shellLiveConsent,
+    shellLiveEnd,
+    shellLiveEnded,
+    shellLiveError,
+    shellLiveKey,
+    shellLiveListening,
+    shellLiveStart,
+    shellLiveTalk,
     shellMainMessageConnectFirst,
     shellMainMessagePickingKey,
     shellMainMessageRecording,
@@ -223076,6 +223364,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellLastTurnReverted": [],
     "shellLastTurnRevertedUnread": [],
     "shellLastTurnWorking": [],
+    "shellLiveAdd": [],
+    "shellLiveConsent": [],
+    "shellLiveEnd": [],
+    "shellLiveEnded": [],
+    "shellLiveError": [],
+    "shellLiveKey": [],
+    "shellLiveListening": [],
+    "shellLiveStart": [],
+    "shellLiveTalk": [],
     "shellMainMessageConnectFirst": [],
     "shellMainMessagePickingKey": [],
     "shellMainMessageRecording": [],

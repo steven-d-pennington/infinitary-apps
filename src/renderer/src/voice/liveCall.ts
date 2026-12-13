@@ -85,6 +85,7 @@ export function connectLive(
                 event_id: crypto.randomUUID(),
                 delegation_id: event.delegation.id,
                 content:
+                  // i18n-exempt: client delegation result for the voice model
                   "No task was sent. The user can add their words to the first mate's draft after the call and review before sending.",
               }),
             );

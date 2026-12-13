@@ -21,11 +21,13 @@ export async function exchangeOffer(sdp: string, apiKey?: string): Promise<LiveA
       method: "POST",
       redirect: "error",
       signal: AbortSignal.timeout(15_000),
+      // i18n-exempt: HTTP authorization scheme
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         session: {
           model: "gpt-live-1.1",
           instructions:
+            // i18n-exempt: instructions to the voice model
             "You are an AI voice partner in Infinitary. Speak briefly in the user's language. Help them think through a task for their first mate. You cannot see their workspace or run tasks. If asked to act, explain that they can end the call, add their words to the draft and send it to their first mate. Never claim to have sent anything.",
           delegation: { type: "client" },
         },
