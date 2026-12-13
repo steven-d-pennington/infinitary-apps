@@ -33,6 +33,18 @@ Infinitary is a free, open source desktop app for macOS, Linux and Windows. You 
 
 **No sessions to babysit. No walls of text. No diffs to review. No vendor lock-in.**
 
+## GPT-Live voice in this fork
+
+The desktop source on `feature/gpt-live-voice` adds an optional conversation with [OpenAI GPT-Live 1.1](https://developers.openai.com/api/docs/models/gpt-live-1.1). The upstream downloads below do not include this change.
+
+On Linux, use Node 24 and pnpm 11.1.2. In a fresh checkout of this branch run `pnpm install --frozen-lockfile` and `pnpm build`. Then start the built app from a terminal with `./start-live.sh`. It opens a separate profile under `$XDG_CONFIG_HOME/Infinitary-Live` (by default `~/.config/Infinitary-Live`). Enter the OpenAI project API key at the hidden prompt, or press Enter to skip it. The launcher also accepts `INFINITARY_OPENAI_LIVE_KEY` from a secret manager. Keep keys out of this repository.
+
+1. Connect your usual first mate account in Infinitary and leave **Settings → General → Dictation** on.
+2. Click the waveform at the right of the message box or Tab to **Talk with GPT-Live**. Choose **Start call** to share microphone audio with OpenAI. [API billing](https://developers.openai.com/api/docs/guides/voice-webrtc?api=live) is separate from a ChatGPT subscription. Setup can incur charges even if you cancel before hearing a reply.
+3. Talk and interrupt naturally. Choose **End call** to stop the mic and review captions. **Add to draft** inserts only your words at the caret. Edit them before sending to your first mate. Escape closes the call and discards the captions.
+
+The voice partner cannot inspect your projects or direct the crew. It receives no draft or files. The original dictation shortcut still transcribes locally. See [how voice works](docs/composer.md#voice).
+
 ## No sessions to babysit.
 
 **One first mate orchestrates all your work.** Brought to you by the creator of [firstmate](https://github.com/kunchenguid/firstmate), Infinitary allows you to talk to just one first mate that plans your ask, hands each task to a team of crewmates and follows through. Many crewmates work at once, each on its own task.

@@ -1,5 +1,11 @@
 import { z } from "zod";
 
+export const liveAnswerSchema = z.union([
+  z.object({ sdp: z.string().min(1).max(65536) }),
+  z.object({ error: z.enum(["key", "connection"]) }),
+]);
+export type LiveAnswer = z.infer<typeof liveAnswerSchema>;
+
 /** Progress while the local voice (Whisper) model downloads on first use. */
 export const voiceDownloadProgressSchema = z.object({
   /** The model file currently downloading, relative to the model dir. */

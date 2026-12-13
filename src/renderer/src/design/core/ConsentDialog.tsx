@@ -17,6 +17,8 @@ export function ConsentDialog({
   facts,
   act,
   actDisabled = false,
+  dismissLabel = m.uiConsentNotNow(),
+  hideDismiss = false,
   onAct,
   onClose,
   children,
@@ -27,6 +29,8 @@ export function ConsentDialog({
   /** The act's verb on the primary button: "Turn on", "Allow". */
   act: string;
   actDisabled?: boolean;
+  dismissLabel?: string;
+  hideDismiss?: boolean;
   onAct: () => void;
   onClose: () => void;
   /** A field the act needs, under the rows. */
@@ -144,9 +148,11 @@ export function ConsentDialog({
           </dl>
           {children}
           <div style={{ display: "flex", justifyContent: "flex-end", gap: "var(--space-2)" }}>
-            <Button variant="ghost" size="sm" onClick={onClose}>
-              {m.uiConsentNotNow()}
-            </Button>
+            {!hideDismiss && (
+              <Button variant="ghost" size="sm" onClick={onClose}>
+                {dismissLabel}
+              </Button>
+            )}
             <Button type="submit" variant="primary" size="sm" disabled={actDisabled}>
               {act}
             </Button>

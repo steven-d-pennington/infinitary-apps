@@ -6848,6 +6848,15 @@ shellLastTurnRevert
 shellLastTurnReverted		
 shellLastTurnRevertedUnread		
 shellLastTurnWorking		
+shellLiveAdd		
+shellLiveConsent		
+shellLiveEnd		
+shellLiveEnded		
+shellLiveError		
+shellLiveKey		
+shellLiveListening		
+shellLiveStart		
+shellLiveTalk		
 shellMainMessageConnectFirst		
 shellMainMessagePickingKey		
 shellMainMessageRecording		

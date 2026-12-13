@@ -53,6 +53,7 @@ import { presenceWatch } from "../presence";
 import type { ResetAsk } from "../reset/inApp";
 import type { RendererSourceOptions } from "../security/rendererSource";
 import type { Shell } from "../shell";
+import { liveReady, startLiveSession } from "../voice/liveSession";
 import { micAccess, micSettingsUrl } from "../voice/micAccess";
 import { controlWindow, windowState } from "../windowControls";
 import { pushWindows } from "../windows";
@@ -649,6 +650,11 @@ export function registerIpc(options: IpcOptions): void {
   handleInvoke("inf:frames:alive", rendererSource, () => ({ ok: true as const }));
 
   handleInvoke("inf:frames:focused", rendererSource, (event) => focusedFrameName(event.sender));
+
+  handleInvoke("inf:voice:live-ready", rendererSource, () => liveReady());
+  handleInvoke("inf:voice:live-offer", rendererSource, (_event, sdp) =>
+    shell.dictationEnabled() ? startLiveSession(sdp) : { error: "connection" as const },
+  );
 
   // Whether macOS lets this app use the microphone, for the line under the
   // input (docs/composer.md, "Voice"); reading it never asks. Voice stays

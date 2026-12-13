@@ -29,6 +29,7 @@ import { DiagnosticsNotice } from "./DiagnosticsNotice";
 import { focusTakenElsewhere } from "./focusRecovery";
 import { useCommandKeys } from "./keyHints";
 import { LastTurn, useCardUp } from "./LastTurn";
+import { LiveVoice } from "./LiveVoice";
 import { usePromptFoot } from "./promptFoot";
 import { lastTurnLane, lastTurnRise, promptFoldsRails, promptShellMax } from "./promptGeometry";
 import { foldRails, useShellLayout } from "./shellLayout";
@@ -332,6 +333,11 @@ export const HomePrompt = memo(function HomePrompt() {
           disabled={held}
           onFocusChange={setFocused}
           typingMark={typingMark}
+          voiceAction={
+            view === "home" && !held && !recording && !transcribing && dictation?.enabled ? (
+              <LiveVoice />
+            ) : null
+          }
           keybindHint={inputPlaceholder({
             firstRun,
             voiceSupported,

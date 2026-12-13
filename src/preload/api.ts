@@ -783,6 +783,8 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       enabled: () => invoke("inf:knowledge:enabled"),
     },
     voice: {
+      liveReady: () => invoke("inf:voice:live-ready"),
+      liveOffer: (sdp) => invoke("inf:voice:live-offer", sdp),
       status: () => invoke("inf:voice:status"),
       ensureModel: () => invoke("inf:voice:ensure-model"),
       micAccess: () => invoke("inf:voice:mic-access"),

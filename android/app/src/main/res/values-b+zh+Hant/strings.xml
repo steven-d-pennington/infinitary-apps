@@ -7323,6 +7323,15 @@
     <string name="shellLastTurnReverted">已撤回</string>
     <string name="shellLastTurnRevertedUnread">在你的大副讀到之前已撤回</string>
     <string name="shellLastTurnWorking">處理中…</string>
+    <string name="shellLiveAdd">加入草稿</string>
+    <string name="shellLiveConsent">OpenAI 會接收麥克風音訊並按時間收費，包括建立連線的時間。通話結束後，你可以將自己的話加入草稿並檢查。系統不會自動傳送給船員。</string>
+    <string name="shellLiveEnd">結束通話</string>
+    <string name="shellLiveEnded">通話已結束</string>
+    <string name="shellLiveError">連線中斷或無法使用。請檢查網路和 OpenAI API 額度。</string>
+    <string name="shellLiveKey">請使用有效的 OpenAI API 金鑰透過 start-live.sh 重新啟動，並檢查 GPT-Live 1.1 的存取權限。</string>
+    <string name="shellLiveListening">麥克風已開啟</string>
+    <string name="shellLiveStart">開始通話</string>
+    <string name="shellLiveTalk">與 GPT-Live 交談</string>
     <string name="shellMainMessageConnectFirst">請先連結一個訂閱方案</string>
     <string name="shellMainMessagePickingKey">設定正在等待聽寫按鍵</string>
     <string name="shellMainMessageRecording">正在錄音</string>

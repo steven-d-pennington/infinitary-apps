@@ -352,6 +352,10 @@ A home lists `sent-files` before a view gets `files` and `words` on a thread lin
 
 ## Voice
 
+The desktop fork offers a separate GPT-Live call in the main message while Dictation is on and the gate is open. The waveform opens a consent dialog. Tab reaches each action, and Escape closes it. The local desktop needs its own OpenAI API key, even when a first mate runs elsewhere. The main process takes the key out of the environment at startup. Only its availability and the WebRTC answer or a bounded error reach the window through host channels. The window exchanges audio and captions directly with OpenAI. Opening the dialog alone sends no audio.
+
+The call owns the mic while the dialog is open. Ending it stops capture immediately, sends `session.close` on an established connection and allows up to five seconds for final captions. Hiding the window ends capture. No call automatically reconnects. Captions live in the dialog until dismissed. Add to draft uses the ordinary dictation insertion at the current caret, keeps attachments, and sends nothing. The first mate sees only what the person chooses to send. Local dictation below is independent of this paid service.
+
 Settings → General has one **Dictation** row: the key button, then the switch.
 Dictation defaults on with right ⌥, and with right Ctrl on Linux, where right Alt types accented letters.
 Click the key and press right ⌥, right ⌘ or right ⌃ (right Alt, right Super or right Ctrl on Linux); Esc cancels.

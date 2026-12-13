@@ -7795,6 +7795,15 @@
     <string name="shellLastTurnReverted">Revertida</string>
     <string name="shellLastTurnRevertedUnread">Revertida antes que seu imediato a lesse</string>
     <string name="shellLastTurnWorking">Trabalhando…</string>
+    <string name="shellLiveAdd">Adicionar ao rascunho</string>
+    <string name="shellLiveConsent">A OpenAI recebe o áudio do microfone e cobra por tempo, incluindo a conexão inicial. Depois, você pode adicionar suas palavras ao rascunho para revisar. Nada é enviado à equipe automaticamente.</string>
+    <string name="shellLiveEnd">Desligar</string>
+    <string name="shellLiveEnded">Chamada encerrada</string>
+    <string name="shellLiveError">Sem conexão. Verifique a rede e os limites da API da OpenAI.</string>
+    <string name="shellLiveKey">Reinicie com start-live.sh e uma chave válida da API da OpenAI. Verifique o acesso ao GPT-Live 1.1.</string>
+    <string name="shellLiveListening">Microfone ligado</string>
+    <string name="shellLiveStart">Iniciar chamada</string>
+    <string name="shellLiveTalk">Falar com GPT-Live</string>
     <string name="shellMainMessageConnectFirst">Conecte uma assinatura primeiro</string>
     <string name="shellMainMessagePickingKey">Ajustes está aguardando uma tecla de ditado</string>
     <string name="shellMainMessageRecording">Há uma gravação em andamento</string>

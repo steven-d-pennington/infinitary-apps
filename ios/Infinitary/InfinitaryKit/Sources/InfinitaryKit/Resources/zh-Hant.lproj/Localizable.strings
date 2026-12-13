@@ -6613,6 +6613,15 @@
 "shellLastTurnReverted" = "已撤回";
 "shellLastTurnRevertedUnread" = "在你的大副讀到之前已撤回";
 "shellLastTurnWorking" = "處理中…";
+"shellLiveAdd" = "加入草稿";
+"shellLiveConsent" = "OpenAI 會接收麥克風音訊並按時間收費，包括建立連線的時間。通話結束後，你可以將自己的話加入草稿並檢查。系統不會自動傳送給船員。";
+"shellLiveEnd" = "結束通話";
+"shellLiveEnded" = "通話已結束";
+"shellLiveError" = "連線中斷或無法使用。請檢查網路和 OpenAI API 額度。";
+"shellLiveKey" = "請使用有效的 OpenAI API 金鑰透過 start-live.sh 重新啟動，並檢查 GPT-Live 1.1 的存取權限。";
+"shellLiveListening" = "麥克風已開啟";
+"shellLiveStart" = "開始通話";
+"shellLiveTalk" = "與 GPT-Live 交談";
 "shellMainMessageConnectFirst" = "請先連結一個訂閱方案";
 "shellMainMessagePickingKey" = "設定正在等待聽寫按鍵";
 "shellMainMessageRecording" = "正在錄音";

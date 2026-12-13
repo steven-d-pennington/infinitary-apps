@@ -6613,6 +6613,15 @@
 "shellLastTurnReverted" = "Revertida";
 "shellLastTurnRevertedUnread" = "Revertida antes que seu imediato a lesse";
 "shellLastTurnWorking" = "Trabalhando…";
+"shellLiveAdd" = "Adicionar ao rascunho";
+"shellLiveConsent" = "A OpenAI recebe o áudio do microfone e cobra por tempo, incluindo a conexão inicial. Depois, você pode adicionar suas palavras ao rascunho para revisar. Nada é enviado à equipe automaticamente.";
+"shellLiveEnd" = "Desligar";
+"shellLiveEnded" = "Chamada encerrada";
+"shellLiveError" = "Sem conexão. Verifique a rede e os limites da API da OpenAI.";
+"shellLiveKey" = "Reinicie com start-live.sh e uma chave válida da API da OpenAI. Verifique o acesso ao GPT-Live 1.1.";
+"shellLiveListening" = "Microfone ligado";
+"shellLiveStart" = "Iniciar chamada";
+"shellLiveTalk" = "Falar com GPT-Live";
 "shellMainMessageConnectFirst" = "Conecte uma assinatura primeiro";
 "shellMainMessagePickingKey" = "Ajustes está aguardando uma tecla de ditado";
 "shellMainMessageRecording" = "Há uma gravação em andamento";

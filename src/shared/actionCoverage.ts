@@ -870,6 +870,8 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
     "The system's picker for one file on the computer the person is at",
   ],
   "inf:files:choose": ["window", "The system's file picker on the computer the person is at"],
+  "inf:voice:live-ready": ["window", "Whether the local desktop has a live voice key"],
+  "inf:voice:live-offer": ["window", "Connect this window's microphone after consent"],
   "inf:voice:mic-access": ["window", "Whether this computer lets the app use its microphone"],
   "inf:cards:take-notified": [
     "window",

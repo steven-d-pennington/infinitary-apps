@@ -8503,6 +8503,15 @@
     <string name="shellLastTurnReverted">تم التراجع</string>
     <string name="shellLastTurnRevertedUnread">تم التراجع قبل أن يقرأها نائب القبطان</string>
     <string name="shellLastTurnWorking">جارٍ العمل…</string>
+    <string name="shellLiveAdd">إضافة إلى المسودة</string>
+    <string name="shellLiveConsent">تستقبل OpenAI صوت الميكروفون وتحسب التكلفة حسب الوقت بما فيه وقت الاتصال. بعد المكالمة يمكنك إضافة كلامك إلى المسودة لمراجعته. لا يُرسل شيء تلقائيًا إلى الطاقم.</string>
+    <string name="shellLiveEnd">إنهاء المكالمة</string>
+    <string name="shellLiveEnded">انتهت المكالمة</string>
+    <string name="shellLiveError">الاتصال مقطوع أو غير متاح. تحقق من الشبكة وحدود OpenAI API.</string>
+    <string name="shellLiveKey">أعد التشغيل باستخدام start-live.sh ومفتاح OpenAI API صالح. تحقق من إمكانية الوصول إلى GPT-Live 1.1.</string>
+    <string name="shellLiveListening">الميكروفون قيد التشغيل</string>
+    <string name="shellLiveStart">بدء المكالمة</string>
+    <string name="shellLiveTalk">التحدث مع GPT-Live</string>
     <string name="shellMainMessageConnectFirst">اربط اشتراكًا أولًا</string>
     <string name="shellMainMessagePickingKey">الإعدادات بانتظار مفتاح الإملاء</string>
     <string name="shellMainMessageRecording">يجري تسجيل الآن</string>

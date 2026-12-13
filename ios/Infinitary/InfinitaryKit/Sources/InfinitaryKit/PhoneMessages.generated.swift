@@ -6854,6 +6854,15 @@ public enum PhoneMessages {
     public static func `shellLastTurnReverted`() -> String { PhoneWords.format("shellLastTurnReverted", []) }
     public static func `shellLastTurnRevertedUnread`() -> String { PhoneWords.format("shellLastTurnRevertedUnread", []) }
     public static func `shellLastTurnWorking`() -> String { PhoneWords.format("shellLastTurnWorking", []) }
+    public static func `shellLiveAdd`() -> String { PhoneWords.format("shellLiveAdd", []) }
+    public static func `shellLiveConsent`() -> String { PhoneWords.format("shellLiveConsent", []) }
+    public static func `shellLiveEnd`() -> String { PhoneWords.format("shellLiveEnd", []) }
+    public static func `shellLiveEnded`() -> String { PhoneWords.format("shellLiveEnded", []) }
+    public static func `shellLiveError`() -> String { PhoneWords.format("shellLiveError", []) }
+    public static func `shellLiveKey`() -> String { PhoneWords.format("shellLiveKey", []) }
+    public static func `shellLiveListening`() -> String { PhoneWords.format("shellLiveListening", []) }
+    public static func `shellLiveStart`() -> String { PhoneWords.format("shellLiveStart", []) }
+    public static func `shellLiveTalk`() -> String { PhoneWords.format("shellLiveTalk", []) }
     public static func `shellMainMessageConnectFirst`() -> String { PhoneWords.format("shellMainMessageConnectFirst", []) }
     public static func `shellMainMessagePickingKey`() -> String { PhoneWords.format("shellMainMessagePickingKey", []) }
     public static func `shellMainMessageRecording`() -> String { PhoneWords.format("shellMainMessageRecording", []) }
@@ -14261,6 +14270,15 @@ extension PhoneWords {
         "shellLastTurnReverted": [],
         "shellLastTurnRevertedUnread": [],
         "shellLastTurnWorking": [],
+        "shellLiveAdd": [],
+        "shellLiveConsent": [],
+        "shellLiveEnd": [],
+        "shellLiveEnded": [],
+        "shellLiveError": [],
+        "shellLiveKey": [],
+        "shellLiveListening": [],
+        "shellLiveStart": [],
+        "shellLiveTalk": [],
         "shellMainMessageConnectFirst": [],
         "shellMainMessagePickingKey": [],
         "shellMainMessageRecording": [],

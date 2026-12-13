@@ -16,6 +16,7 @@ import { keptDraftSchema, lentDraftSchema } from "../overlayDraft";
 import { resetAnswerSchema } from "../reset";
 import { browserMenuPickSchema } from "../taskBrowser";
 import {
+  liveAnswerSchema,
   micAccessSchema,
   recognizerPlaceSchema,
   voiceClipSchema,
@@ -426,6 +427,18 @@ export const shellChannels = {
     reach: "home",
     request: z.tuple([]),
     response: okSchema,
+  },
+  "inf:voice:live-ready": {
+    effect: "read",
+    surface: "host",
+    request: z.tuple([]),
+    response: z.boolean(),
+  },
+  "inf:voice:live-offer": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([z.string().startsWith("v=0").max(65536)]),
+    response: liveAnswerSchema,
   },
   // Whether macOS lets this app use the microphone, for the line under the
   // input (docs/composer.md, "Voice"), and its System Settings pane. This

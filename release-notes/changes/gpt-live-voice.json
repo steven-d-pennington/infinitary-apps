@@ -1,0 +1,13 @@
+{
+  "entries": [{
+    "id": "gpt-live-voice",
+    "kind": "feature",
+    "area": "message-box",
+    "title": "Talk through a task with GPT-Live",
+    "body": "Use the waveform beside the message box to start a paid OpenAI voice call. After you hang up, you can add your words to the draft and review them before sending. Hold to talk still uses local dictation.",
+    "noPicture": "The fork documents the waveform and call controls in the desktop setup instructions.",
+    "noDocsSite": "This feature requires the fork's launcher and key and is unavailable in the upstream downloads.",
+    "provenance": { "origin": "change" }
+  }],
+  "exclusions": []
+}

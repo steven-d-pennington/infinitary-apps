@@ -7323,6 +7323,15 @@
     <string name="shellLastTurnReverted">Đã hoàn tác</string>
     <string name="shellLastTurnRevertedUnread">Đã hoàn tác trước khi thuyền phó của bạn đọc</string>
     <string name="shellLastTurnWorking">Đang làm…</string>
+    <string name="shellLiveAdd">Thêm vào bản nháp</string>
+    <string name="shellLiveConsent">OpenAI nhận âm thanh từ micrô và tính phí theo thời gian, kể cả khi thiết lập kết nối. Sau cuộc gọi, bạn có thể thêm lời mình nói vào bản nháp để xem lại. Không có gì tự động gửi đến đội.</string>
+    <string name="shellLiveEnd">Kết thúc</string>
+    <string name="shellLiveEnded">Cuộc gọi đã kết thúc</string>
+    <string name="shellLiveError">Mất kết nối hoặc không thể kết nối. Kiểm tra mạng và giới hạn API OpenAI.</string>
+    <string name="shellLiveKey">Khởi động lại bằng start-live.sh với khóa API OpenAI hợp lệ. Kiểm tra quyền truy cập GPT-Live 1.1.</string>
+    <string name="shellLiveListening">Micrô đang bật</string>
+    <string name="shellLiveStart">Bắt đầu gọi</string>
+    <string name="shellLiveTalk">Trò chuyện với GPT-Live</string>
     <string name="shellMainMessageConnectFirst">Hãy kết nối gói đăng ký trước</string>
     <string name="shellMainMessagePickingKey">Cài đặt đang chờ phím nhập giọng nói</string>
     <string name="shellMainMessageRecording">Đang có bản ghi đang chạy</string>

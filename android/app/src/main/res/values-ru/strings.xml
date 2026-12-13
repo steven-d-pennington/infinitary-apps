@@ -8031,6 +8031,15 @@
     <string name="shellLastTurnReverted">Отменено</string>
     <string name="shellLastTurnRevertedUnread">Отменено до того, как старпом его прочитал</string>
     <string name="shellLastTurnWorking">Работает…</string>
+    <string name="shellLiveAdd">Добавить в черновик</string>
+    <string name="shellLiveConsent">OpenAI получает звук с микрофона и взимает плату за время, включая подключение. После разговора вы можете добавить свои слова в черновик и проверить их. Экипажу ничего не отправляется автоматически.</string>
+    <string name="shellLiveEnd">Завершить</string>
+    <string name="shellLiveEnded">Звонок завершён</string>
+    <string name="shellLiveError">Нет соединения. Проверьте сеть и лимиты API OpenAI.</string>
+    <string name="shellLiveKey">Перезапустите через start-live.sh с действующим ключом API OpenAI. Проверьте доступ к GPT-Live 1.1.</string>
+    <string name="shellLiveListening">Микрофон включён</string>
+    <string name="shellLiveStart">Позвонить</string>
+    <string name="shellLiveTalk">Поговорить с GPT-Live</string>
     <string name="shellMainMessageConnectFirst">Сначала подключите подписку</string>
     <string name="shellMainMessagePickingKey">Настройки ждут выбора клавиши диктовки</string>
     <string name="shellMainMessageRecording">Идёт запись</string>

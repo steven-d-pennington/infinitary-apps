@@ -231,7 +231,13 @@ import type {
   UsageConnectionSaved,
   UsageConnectionView,
 } from "./usageConnection";
-import type { MicAccess, RecognizerPlace, VoiceDownloadProgress, VoiceStatus } from "./voice";
+import type {
+  LiveAnswer,
+  MicAccess,
+  RecognizerPlace,
+  VoiceDownloadProgress,
+  VoiceStatus,
+} from "./voice";
 import type { SearchService, WebSearchAdded, WebSearchRow, WebSearchView } from "./webSearch";
 
 /** The one frozen API surface the preload exposes as `window.infinitary`. */
@@ -1239,6 +1245,8 @@ export type FirstmateApi = {
     enabled: () => Promise<{ enabled: boolean; held: boolean }>;
   };
   voice: {
+    liveReady: () => Promise<boolean>;
+    liveOffer: (sdp: string) => Promise<LiveAnswer>;
     status: () => Promise<VoiceStatus>;
     ensureModel: () => Promise<{ ok: true }>;
     micAccess: () => Promise<{ access: MicAccess }>;

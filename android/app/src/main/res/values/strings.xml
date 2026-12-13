@@ -7559,6 +7559,15 @@
     <string name="shellLastTurnReverted">Reverted</string>
     <string name="shellLastTurnRevertedUnread">Reverted before your first mate read it</string>
     <string name="shellLastTurnWorking">Working…</string>
+    <string name="shellLiveAdd">Add to draft</string>
+    <string name="shellLiveConsent">OpenAI receives your microphone audio and bills by time, including setup. After the call you can add your words to the draft for review. Nothing is sent to your crew automatically.</string>
+    <string name="shellLiveEnd">End call</string>
+    <string name="shellLiveEnded">Call ended</string>
+    <string name="shellLiveError">Connection lost or unavailable. Check your network and OpenAI API limits.</string>
+    <string name="shellLiveKey">Restart with a valid OpenAI API key using start-live.sh. Check access to GPT-Live 1.1.</string>
+    <string name="shellLiveListening">Microphone on</string>
+    <string name="shellLiveStart">Start call</string>
+    <string name="shellLiveTalk">Talk with GPT-Live</string>
     <string name="shellMainMessageConnectFirst">Connect a subscription first</string>
     <string name="shellMainMessagePickingKey">Settings is waiting for a dictation key</string>
     <string name="shellMainMessageRecording">A recording is running</string>

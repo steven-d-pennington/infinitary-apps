@@ -6613,6 +6613,15 @@
 "shellLastTurnReverted" = "取り消し済み";
 "shellLastTurnRevertedUnread" = "一等航海士が読む前に取り消しました";
 "shellLastTurnWorking" = "作業中…";
+"shellLiveAdd" = "下書きに追加";
+"shellLiveConsent" = "マイクの音声が OpenAI に送られ、接続準備を含む時間に応じて課金されます。通話後に自分の発言を下書きに追加して確認できます。クルーへの自動送信はありません。";
+"shellLiveEnd" = "通話を終了";
+"shellLiveEnded" = "通話が終了しました";
+"shellLiveError" = "接続できません。ネットワークと OpenAI API の利用上限を確認してください。";
+"shellLiveKey" = "有効な OpenAI API キーを使って start-live.sh で再起動してください。GPT-Live 1.1 の利用権限を確認してください。";
+"shellLiveListening" = "マイクがオンです";
+"shellLiveStart" = "通話を開始";
+"shellLiveTalk" = "GPT-Live と話す";
 "shellMainMessageConnectFirst" = "先にサブスクリプションを接続してください";
 "shellMainMessagePickingKey" = "設定が音声入力のキーを待っています";
 "shellMainMessageRecording" = "録音中です";

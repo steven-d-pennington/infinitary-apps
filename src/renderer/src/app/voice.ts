@@ -17,6 +17,8 @@ export const VOICE_MODEL_DOWNLOAD_FAILED = m.shellVoiceDownloadFailed();
 
 /** Hold-to-talk: the saved dictation choice, the recording and its transcript (docs/composer.md, "Voice"). */
 export type VoiceSlice = {
+  liveVoiceOpen: boolean;
+  addLiveWords: (text: string) => void;
   recording: boolean;
   /** The saved choice; no capture or key interception until it is read. */
   dictation: DictationSettings | null;
@@ -71,6 +73,10 @@ export type VoiceSlice = {
 
 export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
   return {
+    liveVoiceOpen: false,
+    addLiveWords: (text) => {
+      if (get().liveVoiceOpen && !mainInputHeld(get())) insertMainWords(set, text);
+    },
     recording: false,
     dictation: null,
     pickingDictationKey: false,
@@ -127,6 +133,7 @@ export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
       const { view, recording, voiceSupported, voiceModelReady } = get();
       if (
         !get().dictation?.enabled ||
+        get().liveVoiceOpen ||
         get().pickingDictationKey ||
         view !== "home" ||
         recording ||
@@ -227,6 +234,10 @@ function insertWords(set: ShellSet, get: ShellGet, text: string): void {
     field.insert(text);
     return;
   }
+  insertMainWords(set, text);
+}
+
+function insertMainWords(set: ShellSet, text: string): void {
   set((s) => {
     const next = insertVoiceTranscript(s.inputText, s.inputCaret, text);
     return {

@@ -7323,6 +7323,15 @@
     <string name="shellLastTurnReverted">取り消し済み</string>
     <string name="shellLastTurnRevertedUnread">一等航海士が読む前に取り消しました</string>
     <string name="shellLastTurnWorking">作業中…</string>
+    <string name="shellLiveAdd">下書きに追加</string>
+    <string name="shellLiveConsent">マイクの音声が OpenAI に送られ、接続準備を含む時間に応じて課金されます。通話後に自分の発言を下書きに追加して確認できます。クルーへの自動送信はありません。</string>
+    <string name="shellLiveEnd">通話を終了</string>
+    <string name="shellLiveEnded">通話が終了しました</string>
+    <string name="shellLiveError">接続できません。ネットワークと OpenAI API の利用上限を確認してください。</string>
+    <string name="shellLiveKey">有効な OpenAI API キーを使って start-live.sh で再起動してください。GPT-Live 1.1 の利用権限を確認してください。</string>
+    <string name="shellLiveListening">マイクがオンです</string>
+    <string name="shellLiveStart">通話を開始</string>
+    <string name="shellLiveTalk">GPT-Live と話す</string>
     <string name="shellMainMessageConnectFirst">先にサブスクリプションを接続してください</string>
     <string name="shellMainMessagePickingKey">設定が音声入力のキーを待っています</string>
     <string name="shellMainMessageRecording">録音中です</string>

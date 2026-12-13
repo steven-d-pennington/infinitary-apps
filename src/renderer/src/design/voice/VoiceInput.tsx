@@ -181,6 +181,7 @@ export type VoiceInputProps = {
    * first: the field shows the first that fits its one line, else the last.
    */
   keybindHint?: string | readonly string[];
+  voiceAction?: React.ReactNode;
   typingMark?: string | null | undefined;
   /**
    * The gated state (docs/first-launch.md): nothing can be typed or
@@ -455,6 +456,7 @@ export function VoiceInput({
   onFocusChange,
   onKeystroke,
   typingMark,
+  voiceAction,
   width = 560,
   style,
   inputRef,
@@ -727,12 +729,17 @@ export function VoiceInput({
             // height, so no line re-wraps when the control moves down. Empty
             // beside Add files (the send control's size), it clears the same
             // width on the right, so the placeholder centers on the input.
-            padding: `0 ${foot || (files && !disabled && text === "") ? FIELD_PAD + SEND_SIZE + ROW_GAP : FIELD_PAD}px 0 ${FIELD_PAD}px`,
+            padding: `0 ${foot || (files && !voiceAction && !disabled && text === "") ? FIELD_PAD + SEND_SIZE + ROW_GAP : FIELD_PAD}px 0 ${FIELD_PAD}px`,
             opacity: recording ? 0.55 : 1,
             transition: "opacity var(--dur-med) var(--ease-out)",
           }}
         />
         {showMark && <TypingMark id={markId} keys={typingMark ?? null} />}
+        {voiceAction && (
+          <span style={{ display: "flex", margin: "calc(-1 * var(--space-1)) 0" }}>
+            {voiceAction}
+          </span>
+        )}
         {!foot && !disabled && sendable ? (
           // Held to the line's height, so the one-line pill never grows.
           <span style={{ display: "flex", margin: "calc(-1 * var(--space-1)) 0" }}>{send}</span>
