@@ -1,0 +1,13 @@
+{
+  "entries": [{
+    "id": "live-first-mate",
+    "kind": "improvement",
+    "area": "message-box",
+    "title": "Give your first mate work while you talk",
+    "body": "The call stays in the message box. Ask for work out loud and hear replies as you keep using Infinitary. Spoken requests can start work immediately. Your unsent draft stays in place.",
+    "noPicture": "The fork's source instructions describe the call controls and the consent step.",
+    "noDocsSite": "Only this fork's desktop launcher offers GPT-Live.",
+    "provenance": { "origin": "change" }
+  }],
+  "exclusions": []
+}

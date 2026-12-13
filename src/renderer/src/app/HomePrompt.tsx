@@ -29,7 +29,7 @@ import { DiagnosticsNotice } from "./DiagnosticsNotice";
 import { focusTakenElsewhere } from "./focusRecovery";
 import { useCommandKeys } from "./keyHints";
 import { LastTurn, useCardUp } from "./LastTurn";
-import { LiveVoice } from "./LiveVoice";
+import { LiveButton, LiveVoice } from "./LiveVoice";
 import { usePromptFoot } from "./promptFoot";
 import { lastTurnLane, lastTurnRise, promptFoldsRails, promptShellMax } from "./promptGeometry";
 import { foldRails, useShellLayout } from "./shellLayout";
@@ -153,6 +153,7 @@ export const HomePrompt = memo(function HomePrompt() {
   const replacing = useShellStore((s) => s.replacing !== null);
   const showComposerNotice = useShellStore((s) => s.showComposerNotice);
   const dictation = useShellStore((s) => s.dictation);
+  const liveOpen = useShellStore((s) => s.liveVoiceOpen);
   const voiceSupported = useShellStore((s) => s.voiceSupported);
   // Another field's recording is drawn at that field (docs/composer.md, "Voice").
   const transcribing = useShellStore((s) => s.transcribing && s.voiceField === null);
@@ -163,6 +164,10 @@ export const HomePrompt = memo(function HomePrompt() {
   const view = useShellStore((s) => s.view);
   const recording = useShellStore((s) => s.recording);
   const recordingHere = useShellStore(recordingIntoMain);
+  const canCall = view === "home" && !held && !recording && !transcribing && dictation?.enabled;
+  useEffect(() => {
+    if (!canCall && liveOpen) useShellStore.setState({ liveVoiceOpen: false });
+  }, [canCall, liveOpen]);
   // The last turn above the input takes room the stage gives it the way it
   // gives the composer's growth (./promptGeometry `lastTurnRise`): two
   // rounds, or only the newest while a card is up (./LastTurn).
@@ -333,11 +338,8 @@ export const HomePrompt = memo(function HomePrompt() {
           disabled={held}
           onFocusChange={setFocused}
           typingMark={typingMark}
-          voiceAction={
-            view === "home" && !held && !recording && !transcribing && dictation?.enabled ? (
-              <LiveVoice />
-            ) : null
-          }
+          voiceAction={canCall && !liveOpen ? <LiveButton /> : null}
+          callBar={canCall && liveOpen ? <LiveVoice /> : null}
           keybindHint={inputPlaceholder({
             firstRun,
             voiceSupported,

@@ -468,22 +468,7 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
           set({ inputText: draft, composerNotice: "away" });
           return undefined;
         }
-        // Only the shown entry rides the turn as a hint.
-        const entry = shownEntry(get());
-        const held = isHeldEntry(entry);
-        const visibleCardId = held ? undefined : entry?.id;
-        // A task's browser view points the turn at its task, as its record
-        // does, and a panel's card - the task board among them - at the task
-        // its view aims at (docs/task-board.md, its selected tile).
-        const taskId =
-          entry?.recordTaskId ??
-          entry?.browserTaskId ??
-          entry?.crewmateTaskId ??
-          entry?.panelCard?.aim ??
-          undefined;
-        const pastCardId = entry?.pastCardId;
-        // The window's project filter (docs/project-focus.md, "The first mate").
-        const filter = messageProjectFilter();
+        const { visibleCardId, taskId, pastCardId, filter } = messageTarget(get());
         // A plain-words send to a first mate two versions apart replaces nothing.
         const replaces = wordsOnly ? undefined : (get().replacing ?? undefined);
         const sent = { text: draft, pastes, attachedFiles, attachments };
@@ -583,4 +568,52 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
       void sendTurn(get().inputText);
     },
   };
+}
+
+/** One source of context for both typed and spoken home messages. */
+export function messageTarget(state: ShellState) {
+  // Only the shown entry rides the turn as a hint.
+  const entry = shownEntry(state);
+  const held = isHeldEntry(entry);
+  const visibleCardId = held ? undefined : entry?.id;
+  // A task's browser view points the turn at its task, as its record
+  // does, and a panel's card - the task board among them - at the task
+  // its view aims at (docs/task-board.md, its selected tile).
+  const taskId =
+    entry?.recordTaskId ??
+    entry?.browserTaskId ??
+    entry?.crewmateTaskId ??
+    entry?.panelCard?.aim ??
+    undefined;
+  const pastCardId = entry?.pastCardId;
+  // The window's project filter (docs/project-focus.md, "The first mate").
+  const filter = messageProjectFilter();
+  return { visibleCardId, taskId, pastCardId, filter };
+}
+
+/** Send an independent plain-text turn. Never borrow or clear the typed
+ * draft, its attachments, replacement marker, focus or recovery slot. */
+export function sendLiveMessage(
+  state: ShellState,
+  words: string,
+  target: ReturnType<typeof messageTarget>,
+) {
+  const text = composeTurnText(words, []);
+  const wordsOnly = messagesWhileReading(state.thisMac);
+  if (
+    !text ||
+    text.length > CONVERSE_TEXT_MAX_CHARS ||
+    !state.liveVoiceOpen ||
+    !state.dictation?.enabled ||
+    state.view !== "home" ||
+    mainSendWaits(state) ||
+    (changesOff(state.thisMac) && !wordsOnly)
+  )
+    return;
+  const { visibleCardId, taskId, pastCardId, filter } = target;
+  const contextual =
+    visibleCardId || taskId || pastCardId || filter.focusedProjectId || filter.allProjects;
+  return window.infinitary.conversation.send(
+    !wordsOnly && contextual ? { text, visibleCardId, taskId, pastCardId, ...filter } : text,
+  );
 }

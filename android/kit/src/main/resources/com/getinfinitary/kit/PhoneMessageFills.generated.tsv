@@ -6853,10 +6853,16 @@ shellLiveConsent
 shellLiveEnd		
 shellLiveEnded		
 shellLiveError		
+shellLiveFailed		
 shellLiveKey		
 shellLiveListening		
+shellLiveMissing		
+shellLiveMute		
+shellLiveMuted		
+shellLiveReceived		
 shellLiveStart		
 shellLiveTalk		
+shellLiveUnmute		
 shellMainMessageConnectFirst		
 shellMainMessagePickingKey		
 shellMainMessageRecording		

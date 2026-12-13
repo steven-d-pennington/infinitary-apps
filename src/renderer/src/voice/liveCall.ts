@@ -1,7 +1,20 @@
 import type { LiveAnswer } from "@shared/voice";
 
 export type LivePhase = "connecting" | "live" | "closing" | "ended" | "key" | "connection" | "mic";
+export type LiveUpdate = (
+  kind: "thinking" | "commentary",
+  id: string | null,
+  content: string,
+) => void;
+export type LiveBridge = {
+  fragment: (speaker: "user" | "assistant", text: string, start: number, end: number) => void;
+  delegate: (id: string, offset: number) => void;
+  dispose: () => void;
+};
+
 type CallEvents = {
+  microphone?: (mute: (value: boolean) => void) => void;
+  bridge?: (update: LiveUpdate) => LiveBridge;
   phase: (phase: LivePhase) => void;
   words: (speaker: "user" | "assistant", delta: string) => void;
 };
@@ -17,6 +30,28 @@ export function connectLive(
   let audio: HTMLAudioElement | undefined;
   let phase: LivePhase = "connecting";
   let done = false;
+  let bridge: LiveBridge | undefined;
+
+  const update: LiveUpdate = (kind, id, content) => {
+    if (done || phase !== "live" || channel?.readyState !== "open") return;
+    try {
+      channel.send(
+        JSON.stringify({
+          type: `session.${kind}.append`,
+          event_id: crypto.randomUUID(),
+          delegation_id: id,
+          content,
+        }),
+      );
+    } catch {
+      lost();
+    }
+  };
+
+  function detach() {
+    bridge?.dispose();
+    bridge = undefined;
+  }
   let deadline = setTimeout(() => finish("connection"), 35_000);
   const opening = () => !done && phase === "connecting";
 
@@ -31,6 +66,7 @@ export function connectLive(
   function finish(reason: LivePhase) {
     if (done) return;
     done = true;
+    detach();
     clearTimeout(deadline);
     silence();
     channel?.close();
@@ -42,6 +78,7 @@ export function connectLive(
     if (done || phase === "closing") return;
     if (phase !== "live" || channel?.readyState !== "open") return finish("ended");
     phase = "closing";
+    detach();
     events.phase(phase);
     silence();
     clearTimeout(deadline);
@@ -67,28 +104,27 @@ export function connectLive(
           if (!opening()) return;
           clearTimeout(deadline);
           phase = "live";
+          bridge = events.bridge?.(update);
           events.phase(phase);
           break;
         case "session.input_transcript.delta":
         case "session.output_transcript.delta":
-          if (typeof event.delta === "string")
-            events.words(
-              event.type === "session.input_transcript.delta" ? "user" : "assistant",
-              event.delta,
-            );
+          if (typeof event.delta === "string") {
+            const speaker = event.type === "session.input_transcript.delta" ? "user" : "assistant";
+            events.words(speaker, event.delta);
+            if (Number.isFinite(event.start_ms) && Number.isFinite(event.end_ms))
+              bridge?.fragment(speaker, event.delta, event.start_ms, event.end_ms);
+          }
           break;
         case "session.delegation.created":
-          if (phase === "live" && typeof event.delegation?.id === "string")
-            channel?.send(
-              JSON.stringify({
-                type: "session.commentary.append",
-                event_id: crypto.randomUUID(),
-                delegation_id: event.delegation.id,
-                content:
-                  // i18n-exempt: client delegation result for the voice model
-                  "No task was sent. The user can add their words to the first mate's draft after the call and review before sending.",
-              }),
-            );
+          if (
+            phase === "live" &&
+            event.delegation?.target === "client" &&
+            typeof event.delegation.id === "string" &&
+            event.delegation.id &&
+            Number.isFinite(event.offset_ms)
+          )
+            bridge?.delegate(event.delegation.id, event.offset_ms);
           break;
         case "session.closed":
           finish("ended");
@@ -128,6 +164,9 @@ export function connectLive(
       track.onended = lost;
       peer.addTrack(track, stream);
     }
+    events.microphone?.((muted) => {
+      for (const track of stream?.getAudioTracks() ?? []) track.enabled = !muted;
+    });
     channel = peer.createDataChannel("oai-events");
     channel.onmessage = receive;
     channel.onerror = channel.onclose = lost;

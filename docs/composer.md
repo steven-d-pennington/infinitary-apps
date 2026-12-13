@@ -352,23 +352,35 @@ A home lists `sent-files` before a view gets `files` and `words` on a thread lin
 
 ## Voice
 
-The desktop fork offers a separate GPT-Live call in the main message while Dictation is on and the gate is open.
+The desktop fork offers a paid GPT-Live call when Dictation is on and the first mate is available.
 The waveform opens a consent dialog.
-Tab reaches each action, and Escape closes it.
-The local desktop needs its own OpenAI API key, even when a first mate runs elsewhere.
-The main process takes the key out of the environment at startup.
+Once accepted, the call lives in the main message box with captions, elapsed time, mute and hang-up.
+Tab reaches the controls while the composer, project picker and cards remain usable.
+The desktop main process takes the dedicated API key out of the environment at startup.
 Only its availability and the WebRTC answer or a bounded error reach the window through host channels.
-The window exchanges audio and captions directly with OpenAI.
-Opening the dialog alone sends no audio.
+The mic sends audio directly to OpenAI.
+The call includes the focused project name, short first mate replies and updates from linked work.
+Mute disables the input track without ending billing.
 
-The call owns the mic while the dialog is open.
-Ending it stops capture immediately, sends `session.close` on an established connection and allows up to five seconds for final captions.
+The voice model chooses when to delegate.
+A client delegation identifies a request and a time, so the window collects new microphone fragments through that point with a short allowance for late captions.
+It never submits assistant captions or treats model output as a command.
+Each delegation ID is consumed once per call.
+A missing transcript, a changed target, or a closed message gate does not cause a retry.
+Spoken requests use the same conversation send and project, task and card hints as typed messages, with no attachments, replacement or draft changes.
+They can start work immediately.
+Approval cards remain under the captain's control.
+The window matches a pending spoken request to its new user turn receipt by text and tracks the returned ask ID for replies.
+A task update goes back to the call only when the task record links to a voice ask.
+A receipt confirms delivery, never completion.
+
+Ending the call detaches the event listeners, discards pending delegations, stops capture, sends `session.close` on an established connection and allows up to five seconds for final captions.
 Hiding the window ends capture.
-No call automatically reconnects.
-Captions live in the dialog until dismissed.
-Add to draft uses the ordinary dictation insertion at the current caret, keeps attachments, and sends nothing.
-The first mate sees only what the person chooses to send.
-Local dictation below is independent of this paid service.
+Leaving home or turning Dictation off closes the call.
+Already submitted work continues normally.
+Captions stay in memory until dismissed.
+Add to draft is offered only if no delegation was attempted, to avoid sending work twice.
+Local dictation below remains separate.
 
 Settings → General has one **Dictation** row: the key button, then the switch.
 Dictation defaults on with right ⌥, and with right Ctrl on Linux, where right Alt types accented letters.

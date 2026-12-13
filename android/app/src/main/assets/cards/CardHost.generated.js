@@ -193031,33 +193031,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function shellLiveConsent() {
     switch (currentLanguage()) {
       case "ar":
-        return `تستقبل OpenAI صوت الميكروفون وتحسب التكلفة حسب الوقت بما فيه وقت الاتصال. بعد المكالمة يمكنك إضافة كلامك إلى المسودة لمراجعته. لا يُرسل شيء تلقائيًا إلى الطاقم.`;
+        return `تتلقى OpenAI صوت الميكروفون واسم المشروع المحدد وردودًا موجزة وتحديثات المهام. تُحسب التكلفة بالوقت بما في ذلك الاتصال. تذهب الطلبات الصوتية مباشرة إلى المساعد الأول وقد تبدأ العمل. راجع الموافقات في التطبيق.`;
       case "de":
-        return `OpenAI erhält den Mikrofonton und rechnet nach Zeit ab, einschließlich Verbindungsaufbau. Danach kannst du deine Worte zum Entwurf hinzufügen und prüfen. Nichts geht automatisch an die Crew.`;
+        return `OpenAI erhält Mikrofonton, den Namen des ausgewählten Projekts, kurze Antworten und Aufgabenmeldungen. Die Zeit einschließlich Verbindungsaufbau wird berechnet. Gesprochene Aufträge gehen direkt an den ersten Offizier und können Arbeit starten. Freigaben erfolgen in der App.`;
       case "es":
-        return `OpenAI recibe el audio del micrófono y cobra por tiempo, incluida la conexión inicial. Después puedes añadir tus palabras al borrador para revisarlas. No se envía nada al equipo automáticamente.`;
+        return `OpenAI recibe audio, el nombre del proyecto seleccionado, respuestas breves y novedades de las tareas. Cobra por tiempo, incluida la conexión. Las peticiones habladas llegan directamente al primer oficial y pueden iniciar tareas. Revisa las aprobaciones en la aplicación.`;
       case "fr":
-        return `OpenAI reçoit le son du micro et facture la durée, connexion comprise. Après l’appel, vous pouvez ajouter vos propos au brouillon et les relire. Aucun envoi automatique à l’équipage.`;
+        return `OpenAI reçoit le son du micro, le nom du projet actif, des réponses brèves et des nouvelles des tâches. La durée est facturée, connexion comprise. Les demandes orales vont directement au second et peuvent lancer un travail. Validez les autorisations dans l’application.`;
       case "ja":
-        return `マイクの音声が OpenAI に送られ、接続準備を含む時間に応じて課金されます。通話後に自分の発言を下書きに追加して確認できます。クルーへの自動送信はありません。`;
+        return `マイク音声、選択中のプロジェクト名、短い返答とタスクの進捗が OpenAI に送られ、接続準備を含む時間に応じて課金されます。音声の依頼は直接一等航海士に届き、作業が始まることがあります。承認はアプリで行ってください。`;
       case "ko":
-        return `마이크 소리가 OpenAI로 전송되고 연결 준비를 포함한 시간에 따라 요금이 부과됩니다. 통화 후 내 말을 초안에 추가해 검토할 수 있습니다. 크루에게 자동 전송되지 않습니다.`;
+        return `마이크 음성, 선택한 프로젝트 이름, 짧은 답변 및 작업 소식이 OpenAI로 전송됩니다. 연결 준비를 포함한 시간에 따라 요금이 부과됩니다. 음성 요청은 일등 항해사에게 바로 전달되며 작업이 시작될 수 있습니다. 승인은 앱에서 확인하세요.`;
       case "pt-BR":
-        return `A OpenAI recebe o áudio do microfone e cobra por tempo, incluindo a conexão inicial. Depois, você pode adicionar suas palavras ao rascunho para revisar. Nada é enviado à equipe automaticamente.`;
+        return `A OpenAI recebe o áudio, o nome do projeto em foco, respostas breves e atualizações das tarefas. A cobrança é por tempo, incluindo a conexão. Os pedidos por voz vão direto ao imediato e podem iniciar tarefas. Confira as aprovações no app.`;
       case "ru":
-        return `OpenAI получает звук с микрофона и взимает плату за время, включая подключение. После разговора вы можете добавить свои слова в черновик и проверить их. Экипажу ничего не отправляется автоматически.`;
+        return `OpenAI получает звук, имя выбранного проекта, краткие ответы и новости о задачах. Плата за время включает подключение. Устные запросы поступают сразу старпому и могут запустить работу. Подтверждайте действия в приложении.`;
       case "vi":
-        return `OpenAI nhận âm thanh từ micrô và tính phí theo thời gian, kể cả khi thiết lập kết nối. Sau cuộc gọi, bạn có thể thêm lời mình nói vào bản nháp để xem lại. Không có gì tự động gửi đến đội.`;
+        return `OpenAI nhận âm thanh, tên dự án được chọn, câu trả lời ngắn và tiến độ công việc. Phí tính theo thời gian, kể cả kết nối. Yêu cầu bằng giọng nói được gửi thẳng đến thuyền phó và có thể bắt đầu công việc. Hãy duyệt trong ứng dụng.`;
       case "zh-Hans":
-        return `OpenAI 会接收麦克风音频并按时长收费，包括建立连接的时间。通话结束后，你可以将自己的话添加到草稿中并检查。系统不会自动发送给船员。`;
+        return `OpenAI 会接收麦克风音频、当前项目名称、简短回复和任务进度。通话按时长收费，包括连接时间。语音请求会直接发送给大副，可能会启动工作。请在应用内审批。`;
       case "zh-Hant":
-        return `OpenAI 會接收麥克風音訊並按時間收費，包括建立連線的時間。通話結束後，你可以將自己的話加入草稿並檢查。系統不會自動傳送給船員。`;
+        return `OpenAI 會接收麥克風音訊、目前專案名稱、簡短回覆和任務進度。通話按時間收費，包括連線時間。語音要求會直接傳送給大副，可能啟動工作。請在應用程式內核准。`;
       case "en-XA":
-        return `[ÖþéñÅÎ ŕéçéîṽéš ýöûŕ ɱîçŕöþĥöñé áûðîö áñð ƀîļļš ƀý ţîɱé, îñçļûðîñĝ šéţûþ. Åƒţéŕ ţĥé çáļļ ýöû çáñ áðð ýöûŕ ŵöŕðš ţö ţĥé ðŕáƒţ ƒöŕ ŕéṽîéŵ. Ñöţĥîñĝ îš šéñţ ţö ýöûŕ çŕéŵ áûţöɱáţîçáļļý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ÖþéñÅÎ ŕéçéîṽéš ɱîçŕöþĥöñé áûðîö, ţĥé ƒöçûšéð þŕöĵéçţ ñáɱé áñð ƀŕîéƒ ŕéþļîéš áñð ţášķ ûþðáţéš. Çáļļš áŕé ƀîļļéð ƀý ţîɱé, îñçļûðîñĝ šéţûþ. Šþöķéñ ŕéǫûéšţš ĝö šţŕáîĝĥţ ţö ýöûŕ ƒîŕšţ ɱáţé áñð çáñ šţáŕţ ŵöŕķ. Ŕéṽîéŵ áþþŕöṽáļš ĥéŕé îñ ţĥé áþþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮OpenAI receives your microphone audio and bills by time, including setup. After the call you can add your words to the draft for review. Nothing is sent to your crew automatically.‬`;
+        return `‮OpenAI receives microphone audio, the focused project name and brief replies and task updates. Calls are billed by time, including setup. Spoken requests go straight to your first mate and can start work. Review approvals here in the app.‬`;
     }
-    return `OpenAI receives your microphone audio and bills by time, including setup. After the call you can add your words to the draft for review. Nothing is sent to your crew automatically.`;
+    return `OpenAI receives microphone audio, the focused project name and brief replies and task updates. Calls are billed by time, including setup. Spoken requests go straight to your first mate and can start work. Review approvals here in the app.`;
   }
   function shellLiveEnd() {
     switch (currentLanguage()) {
@@ -193152,6 +193152,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Connection lost or unavailable. Check your network and OpenAI API limits.`;
   }
+  function shellLiveFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التسليم غير مؤكد. تحقق من المحادثة قبل إعادة المحاولة.`;
+      case "de":
+        return `Zustellung unbestätigt. Prüfe vor einem neuen Versuch das Gespräch.`;
+      case "es":
+        return `Entrega sin confirmar. Revisa la conversación antes de reintentar.`;
+      case "fr":
+        return `Envoi non confirmé. Vérifiez la conversation avant de réessayer.`;
+      case "ja":
+        return `送信を確認できません。再試行前に会話を確認してください。`;
+      case "ko":
+        return `전송이 확인되지 않았습니다. 다시 시도하기 전에 대화를 확인하세요.`;
+      case "pt-BR":
+        return `Entrega não confirmada. Confira a conversa antes de tentar de novo.`;
+      case "ru":
+        return `Доставка не подтверждена. Проверьте беседу перед повтором.`;
+      case "vi":
+        return `Chưa xác nhận đã gửi. Kiểm tra cuộc trò chuyện trước khi thử lại.`;
+      case "zh-Hans":
+        return `无法确认送达。重试前请检查对话。`;
+      case "zh-Hant":
+        return `無法確認送達。重試前請檢查對話。`;
+      case "en-XA":
+        return `[Ðéļîṽéŕý ûñçöñƒîŕɱéð. Çĥéçķ ţĥé çöñṽéŕšáţîöñ ƀéƒöŕé ŕéţŕýîñĝ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Delivery unconfirmed. Check the conversation before retrying.‬`;
+    }
+    return `Delivery unconfirmed. Check the conversation before retrying.`;
+  }
   function shellLiveKey() {
     switch (currentLanguage()) {
       case "ar":
@@ -193214,6 +193245,130 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Microphone on`;
   }
+  function shellLiveMissing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تصل كلمات جديدة. كرر طلبك.`;
+      case "de":
+        return `Keine neuen Worte empfangen. Bitte wiederhole deine Anfrage.`;
+      case "es":
+        return `No se recibió más texto. Repite tu petición.`;
+      case "fr":
+        return `Aucun nouveau mot reçu. Répétez votre demande.`;
+      case "ja":
+        return `新しい発言がありません。もう一度お願いします。`;
+      case "ko":
+        return `새 발화가 없습니다. 요청을 반복해 주세요.`;
+      case "pt-BR":
+        return `Nenhuma palavra nova recebida. Repita seu pedido.`;
+      case "ru":
+        return `Новых слов нет. Повторите запрос.`;
+      case "vi":
+        return `Không nhận được lời mới. Hãy lặp lại yêu cầu.`;
+      case "zh-Hans":
+        return `未收到新的语音。请重复请求。`;
+      case "zh-Hant":
+        return `未收到新的語音。請重複要求。`;
+      case "en-XA":
+        return `[Ñö ñéŵ ŵöŕðš ŕéçéîṽéð. Þļéášé ŕéþéáţ ýöûŕ ŕéǫûéšţ. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No new words received. Please repeat your request.‬`;
+    }
+    return `No new words received. Please repeat your request.`;
+  }
+  function shellLiveMute() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كتم الميكروفون`;
+      case "de":
+        return `Mikrofon stummschalten`;
+      case "es":
+        return `Silenciar micrófono`;
+      case "fr":
+        return `Couper le micro`;
+      case "ja":
+        return `マイクをミュート`;
+      case "ko":
+        return `마이크 음소거`;
+      case "pt-BR":
+        return `Silenciar microfone`;
+      case "ru":
+        return `Выключить микрофон`;
+      case "vi":
+        return `Tắt micrô`;
+      case "zh-Hans":
+        return `麦克风静音`;
+      case "zh-Hant":
+        return `麥克風靜音`;
+      case "en-XA":
+        return `[Ṁûţé ɱîçŕöþĥöñé ~~~~~]`;
+      case "ar-XB":
+        return `‮Mute microphone‬`;
+    }
+    return `Mute microphone`;
+  }
+  function shellLiveMuted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الميكروفون مكتوم`;
+      case "de":
+        return `Mikrofon stumm`;
+      case "es":
+        return `Micrófono silenciado`;
+      case "fr":
+        return `Micro coupé`;
+      case "ja":
+        return `マイクはミュート中`;
+      case "ko":
+        return `마이크 음소거됨`;
+      case "pt-BR":
+        return `Microfone silenciado`;
+      case "ru":
+        return `Микрофон выключен`;
+      case "vi":
+        return `Micrô đã tắt`;
+      case "zh-Hans":
+        return `麦克风已静音`;
+      case "zh-Hant":
+        return `麥克風已靜音`;
+      case "en-XA":
+        return `[Ṁîçŕöþĥöñé ɱûţéð ~~~~~~]`;
+      case "ar-XB":
+        return `‮Microphone muted‬`;
+    }
+    return `Microphone muted`;
+  }
+  function shellLiveReceived() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُرسل إلى المساعد الأول`;
+      case "de":
+        return `An den ersten Offizier gesendet`;
+      case "es":
+        return `Enviado al primer oficial`;
+      case "fr":
+        return `Envoyé au second`;
+      case "ja":
+        return `一等航海士に送信しました`;
+      case "ko":
+        return `일등 항해사에게 보냈습니다`;
+      case "pt-BR":
+        return `Enviado ao imediato`;
+      case "ru":
+        return `Отправлено старпому`;
+      case "vi":
+        return `Đã gửi đến thuyền phó`;
+      case "zh-Hans":
+        return `已发送给大副`;
+      case "zh-Hant":
+        return `已傳送給大副`;
+      case "en-XA":
+        return `[Šéñţ ţö ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Sent to your first mate‬`;
+    }
+    return `Sent to your first mate`;
+  }
   function shellLiveStart() {
     switch (currentLanguage()) {
       case "ar":
@@ -193275,6 +193430,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Talk with GPT-Live‬`;
     }
     return `Talk with GPT-Live`;
+  }
+  function shellLiveUnmute() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إلغاء الكتم`;
+      case "de":
+        return `Mikrofon einschalten`;
+      case "es":
+        return `Activar micrófono`;
+      case "fr":
+        return `Activer le micro`;
+      case "ja":
+        return `ミュート解除`;
+      case "ko":
+        return `음소거 해제`;
+      case "pt-BR":
+        return `Ativar microfone`;
+      case "ru":
+        return `Включить микрофон`;
+      case "vi":
+        return `Bật micrô`;
+      case "zh-Hans":
+        return `取消静音`;
+      case "zh-Hant":
+        return `取消靜音`;
+      case "en-XA":
+        return `[Ûñɱûţé ɱîçŕöþĥöñé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Unmute microphone‬`;
+    }
+    return `Unmute microphone`;
   }
   function shellMainMessageConnectFirst() {
     switch (currentLanguage()) {
@@ -217273,10 +217459,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellLiveEnd,
     shellLiveEnded,
     shellLiveError,
+    shellLiveFailed,
     shellLiveKey,
     shellLiveListening,
+    shellLiveMissing,
+    shellLiveMute,
+    shellLiveMuted,
+    shellLiveReceived,
     shellLiveStart,
     shellLiveTalk,
+    shellLiveUnmute,
     shellMainMessageConnectFirst,
     shellMainMessagePickingKey,
     shellMainMessageRecording,
@@ -223369,10 +223561,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellLiveEnd": [],
     "shellLiveEnded": [],
     "shellLiveError": [],
+    "shellLiveFailed": [],
     "shellLiveKey": [],
     "shellLiveListening": [],
+    "shellLiveMissing": [],
+    "shellLiveMute": [],
+    "shellLiveMuted": [],
+    "shellLiveReceived": [],
     "shellLiveStart": [],
     "shellLiveTalk": [],
+    "shellLiveUnmute": [],
     "shellMainMessageConnectFirst": [],
     "shellMainMessagePickingKey": [],
     "shellMainMessageRecording": [],

@@ -182,6 +182,7 @@ export type VoiceInputProps = {
    */
   keybindHint?: string | readonly string[];
   voiceAction?: React.ReactNode;
+  callBar?: React.ReactNode;
   typingMark?: string | null | undefined;
   /**
    * The gated state (docs/first-launch.md): nothing can be typed or
@@ -457,6 +458,7 @@ export function VoiceInput({
   onKeystroke,
   typingMark,
   voiceAction,
+  callBar,
   width = 560,
   style,
   inputRef,
@@ -592,6 +594,7 @@ export function VoiceInput({
       data-file-drop={drop.over ? "over" : files ? "ready" : undefined}
       {...drop.handlers}
     >
+      {callBar}
       {replacing && !recording && (
         <div
           data-voice-input-replaces=""
