@@ -20,6 +20,7 @@ import {
   micAccessSchema,
   recognizerPlaceSchema,
   voiceClipSchema,
+  voiceModeSchema,
   voiceStatusSchema,
 } from "../voice";
 import { type ChannelDeclaration, okSchema } from "./common";
@@ -437,7 +438,7 @@ export const shellChannels = {
   "inf:voice:live-offer": {
     effect: "change",
     surface: "host",
-    request: z.tuple([z.string().startsWith("v=0").max(65536)]),
+    request: z.tuple([z.string().startsWith("v=0").max(65536), voiceModeSchema]),
     response: liveAnswerSchema,
   },
   // Whether macOS lets this app use the microphone, for the line under the

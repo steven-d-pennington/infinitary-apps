@@ -27,7 +27,7 @@ function excerpt(text: string, limit = 128) {
 
 /** One call's client delegations. The model chooses when to involve the
  * first mate. Only microphone text goes through the captain's message path. */
-export function liveBridge(update: LiveUpdate, host: LiveHost): LiveBridge {
+export function liveBridge(update: LiveUpdate, host: LiveHost, direct = false): LiveBridge {
   let closed = false;
   let fragments: Fragment[] = [];
   let speakerBoundary = -1;
@@ -108,7 +108,10 @@ export function liveBridge(update: LiveUpdate, host: LiveHost): LiveBridge {
       if (reported.has(key)) return;
       reported.add(key);
       if (event.withdrawn) asks.delete(event.askId);
-      report(id, { firstMate: state, reply: excerpt(event.text) });
+      report(id, {
+        firstMate: state,
+        reply: direct ? excerpt(event.words ?? event.text, 1500) : excerpt(event.text),
+      });
     } else if (
       event.type === "task_started" ||
       event.type === "task_report" ||
@@ -121,11 +124,13 @@ export function liveBridge(update: LiveUpdate, host: LiveHost): LiveBridge {
   });
 
   let lastProject: string | null | undefined;
-  const unwatch = host.project((name) => {
-    if (closed || name === lastProject) return;
-    lastProject = name;
-    update("thinking", null, JSON.stringify({ focusedProject: name ? excerpt(name) : null }));
-  });
+  const unwatch = direct
+    ? () => {}
+    : host.project((name) => {
+        if (closed || name === lastProject) return;
+        lastProject = name;
+        update("thinking", null, JSON.stringify({ focusedProject: name ? excerpt(name) : null }));
+      });
 
   function refuse(request: Request, reason: "failed" | "missing") {
     if (closed || receipts.has(request.id)) return;
@@ -139,7 +144,43 @@ export function liveBridge(update: LiveUpdate, host: LiveHost): LiveBridge {
     });
   }
 
+  function send(request: Request, deliver: ReturnType<LiveHost["target"]>) {
+    const { id, text } = request;
+    if (!text) return refuse(request, "missing");
+    pending.add(request);
+    host.feedback("sending", text);
+    try {
+      const sent = deliver(text);
+      if (!sent) return refuse(request, "failed");
+      void sent.then(
+        () => {
+          if (closed || receipts.has(id) || !pending.has(request)) return;
+          // A paired home may deliver its push just after the response.
+          host.feedback("received", text);
+          update("thinking", id, JSON.stringify({ firstMate: "received" }));
+          later(() => pending.delete(request), 3000);
+        },
+        () => refuse(request, "failed"),
+      );
+      later(() => {
+        if (pending.has(request)) refuse(request, "failed");
+      }, 30000);
+    } catch {
+      refuse(request, "failed");
+    }
+  }
+
   return {
+    // Direct speech uses the provider's completed turn, not a separate
+    // delegation event or the model's interpretation of a transcript.
+    begin(id) {
+      const deliver = host.target();
+      return (text) => {
+        if (closed || seen.has(id)) return;
+        seen.add(id);
+        send({ id, text: text.trim() }, deliver);
+      };
+    },
     fragment(speaker, text, start, end) {
       if (closed || end < start || start < 0) return;
       if (speaker === "assistant") {
@@ -173,28 +214,7 @@ export function liveBridge(update: LiveUpdate, host: LiveHost): LiveBridge {
         );
         fragments = fragments.filter((item) => item.start > offset);
         const request = { id, text };
-        if (!text) return refuse(request, "missing");
-        pending.add(request);
-        host.feedback("sending", text);
-        try {
-          const sent = deliver(text);
-          if (!sent) return refuse(request, "failed");
-          void sent.then(
-            () => {
-              if (closed || receipts.has(id)) return;
-              // A paired home may deliver its push just after the response.
-              host.feedback("received", text);
-              update("thinking", id, JSON.stringify({ firstMate: "received" }));
-              later(() => pending.delete(request), 3000);
-            },
-            () => refuse(request, "failed"),
-          );
-          later(() => {
-            if (pending.has(request)) refuse(request, "failed");
-          }, 30000);
-        } catch {
-          refuse(request, "failed");
-        }
+        send(request, deliver);
       }, 550);
     },
     dispose() {

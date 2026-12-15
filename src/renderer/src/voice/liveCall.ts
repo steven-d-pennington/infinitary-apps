@@ -1,4 +1,5 @@
-import type { LiveAnswer } from "@shared/voice";
+import type { LiveAnswer, VoiceMode } from "@shared/voice";
+import { firstMateCall } from "./firstMateCall";
 
 export type LivePhase = "connecting" | "live" | "closing" | "ended" | "key" | "connection" | "mic";
 export type LiveUpdate = (
@@ -7,12 +8,15 @@ export type LiveUpdate = (
   content: string,
 ) => void;
 export type LiveBridge = {
+  begin: (id: string) => (words: string) => void;
   fragment: (speaker: "user" | "assistant", text: string, start: number, end: number) => void;
   delegate: (id: string, offset: number) => void;
   dispose: () => void;
 };
 
 type CallEvents = {
+  mode?: VoiceMode;
+  playbackFailed?: () => void;
   microphone?: (mute: (value: boolean) => void) => void;
   bridge?: (update: LiveUpdate) => LiveBridge;
   phase: (phase: LivePhase) => void;
@@ -31,6 +35,7 @@ export function connectLive(
   let phase: LivePhase = "connecting";
   let done = false;
   let bridge: LiveBridge | undefined;
+  let direct: ReturnType<typeof firstMateCall> | undefined;
 
   const update: LiveUpdate = (kind, id, content) => {
     if (done || phase !== "live" || channel?.readyState !== "open") return;
@@ -49,6 +54,8 @@ export function connectLive(
   };
 
   function detach() {
+    direct?.dispose();
+    direct = undefined;
     bridge?.dispose();
     bridge = undefined;
   }
@@ -76,7 +83,8 @@ export function connectLive(
 
   function stop() {
     if (done || phase === "closing") return;
-    if (phase !== "live" || channel?.readyState !== "open") return finish("ended");
+    if (events.mode === "firstmate" || phase !== "live" || channel?.readyState !== "open")
+      return finish("ended");
     phase = "closing";
     detach();
     events.phase(phase);
@@ -99,6 +107,34 @@ export function connectLive(
     if (done) return;
     try {
       const event = JSON.parse(data);
+      if (events.mode === "firstmate") {
+        if (event.type === "error") return lost();
+        if (event.type === "session.created" && opening()) {
+          if (
+            !events.bridge ||
+            event.session?.audio?.input?.turn_detection?.create_response !== false
+          )
+            return lost();
+          clearTimeout(deadline);
+          phase = "live";
+          direct = firstMateCall(
+            events.bridge,
+            (command) => {
+              if (done || phase !== "live") return;
+              try {
+                if (channel?.readyState !== "open") return lost();
+                channel.send(JSON.stringify(command));
+              } catch {
+                lost();
+              }
+            },
+            events.words,
+            () => events.playbackFailed?.(),
+          );
+          events.phase(phase);
+        } else direct?.receive(event);
+        return;
+      }
       switch (event.type) {
         case "session.started":
           if (!opening()) return;

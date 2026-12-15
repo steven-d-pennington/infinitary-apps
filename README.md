@@ -33,17 +33,17 @@ Infinitary is a free, open source desktop app for macOS, Linux and Windows. You 
 
 **No sessions to babysit. No walls of text. No diffs to review. No vendor lock-in.**
 
-## GPT-Live voice in this fork
+## Talk to Infinitary in this fork
 
-The desktop source on `feature/gpt-live-voice` adds an optional conversation with [OpenAI GPT-Live 1.1](https://developers.openai.com/api/docs/models/gpt-live-1.1). The upstream downloads below do not include this change.
+The desktop source on `feature/gpt-live-voice` adds direct voice calls to the first mate and optional conversations with [OpenAI GPT-Live 1.1](https://developers.openai.com/api/docs/models/gpt-live-1.1). The upstream downloads below do not include this change.
 
 On Linux, use Node 24 and pnpm 11.1.2. In a fresh checkout of this branch run `pnpm install --frozen-lockfile` and `pnpm build`. Then start the built app from a terminal with `./start-live.sh`. It opens a separate profile under `$XDG_CONFIG_HOME/Infinitary-Live` (by default `~/.config/Infinitary-Live`). Enter the OpenAI project API key at the hidden prompt, or press Enter to skip it. The launcher also accepts `INFINITARY_OPENAI_LIVE_KEY` from a secret manager. Keep keys out of this repository.
 
 1. Connect your usual first mate account in Infinitary and leave **Settings → General → Dictation** on.
-2. Click the waveform beside the message box or Tab to **Talk with GPT-Live**. Choose **Start call** to share microphone audio, the focused project name, and short replies and linked task updates with OpenAI. [API billing](https://developers.openai.com/api/docs/guides/voice-webrtc?api=live) is separate from a ChatGPT subscription. Muting stops microphone input while the call continues to accrue charges.
-3. Ask for work in ordinary language, for example “Have someone check the login form in this project.” GPT-Live decides when to forward a request. Infinitary sends the corresponding microphone transcript to your first mate immediately, with the same project and card context as a typed message. **This can start real work.** Check the message above the input for what arrived. Speech recognition and delegation can make mistakes.
-4. Keep using the keyboard and cards during the call. Click the caption to expand the conversation. Mute to talk privately. Use the app's normal approval controls. Only the spoken request goes to the first mate. Unsent text, pictures, files and replacement drafts remain separate.
-5. Choose **End call** to stop the microphone and voice updates. Work already accepted continues in Infinitary. Close the call row to clear the captions. If the entire call was conversational, **Add to draft** is still available for local review.
+2. Click the waveform beside the message box or Tab to **Talk to Infinitary**. Choose **First mate** (the default) and **Start call**. Every completed microphone transcript goes to the same first mate as typing, including greetings and follow-ups. **This can start real work.** Mute before speaking privately. Keep using the keyboard and cards during the call.
+3. For example, focus a project and ask “Check the current tasks for this project. What is blocked, and when was it last updated?” Your first mate can use the tools and permissions available to a typed message. It decides which checks to make. If a source is disconnected or an answer is unclear, ask what it checked and when. Look at the conversation and cards for the authoritative text and approvals.
+4. In First mate mode [OpenAI Realtime](https://developers.openai.com/api/docs/guides/realtime-conversations) handles turn detection, transcription and spoken playback. OpenAI receives microphone audio, first mate replies and linked task updates. Voice and first mate provider usage may both incur charges. Unsent drafts and attachments stay separate. Speech recognition and playback may make mistakes.
+5. For open-ended conversation choose **GPT-Live 1.1** instead. This mode can answer independently and chooses whether to delegate. It also receives the focused project name. Click the caption to expand the conversation. **End call** stops microphone capture and voice updates. Work already accepted continues in Infinitary.
 
 The original dictation shortcut still transcribes locally outside a call. See [how voice works](docs/composer.md#voice).
 

@@ -193263,6 +193263,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Add to draft`;
   }
+  function shellLiveAudioFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر تشغيل الرد. راجع المحادثة.`;
+      case "de":
+        return `Antwort nicht abspielbar. Prüfe das Gespräch.`;
+      case "es":
+        return `No se pudo reproducir la respuesta. Revisa la conversación.`;
+      case "fr":
+        return `Lecture impossible. Consultez la conversation.`;
+      case "ja":
+        return `返答を再生できません。会話を確認してください。`;
+      case "ko":
+        return `답변을 재생할 수 없습니다. 대화를 확인하세요.`;
+      case "pt-BR":
+        return `Não foi possível reproduzir a resposta. Confira a conversa.`;
+      case "ru":
+        return `Не удалось озвучить ответ. Проверьте беседу.`;
+      case "vi":
+        return `Không thể phát câu trả lời. Hãy xem cuộc trò chuyện.`;
+      case "zh-Hans":
+        return `无法播放回复。请查看对话。`;
+      case "zh-Hant":
+        return `無法播放回覆。請查看對話。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ þļáý á ŕéþļý. Çĥéçķ ţĥé çöñṽéŕšáţîöñ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not play a reply. Check the conversation.‬`;
+    }
+    return `Could not play a reply. Check the conversation.`;
+  }
   function shellLiveConsent() {
     switch (currentLanguage()) {
       case "ar":
@@ -193288,11 +193319,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `OpenAI 會接收麥克風音訊、目前專案名稱、簡短回覆和任務進度。通話按時間收費，包括連線時間。語音要求會直接傳送給大副，可能啟動工作。請在應用程式內核准。`;
       case "en-XA":
-        return `[ÖþéñÅÎ ŕéçéîṽéš ɱîçŕöþĥöñé áûðîö, ţĥé ƒöçûšéð þŕöĵéçţ ñáɱé áñð ƀŕîéƒ ŕéþļîéš áñð ţášķ ûþðáţéš. Çáļļš áŕé ƀîļļéð ƀý ţîɱé, îñçļûðîñĝ šéţûþ. Šþöķéñ ŕéǫûéšţš ĝö šţŕáîĝĥţ ţö ýöûŕ ƒîŕšţ ɱáţé áñð çáñ šţáŕţ ŵöŕķ. Ŕéṽîéŵ áþþŕöṽáļš ĥéŕé îñ ţĥé áþþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ĜÞŢ-Ļîṽé çáñ áñšŵéŕ îñðéþéñðéñţļý áñð ðéçîðéš ŵĥéñ ţö ášķ ýöûŕ ƒîŕšţ ɱáţé ƒöŕ ĥéļþ. Ŕéǫûéšţš çáñ šţáŕţ ŵöŕķ. ÖþéñÅÎ ŕéçéîṽéš áûðîö, ţĥé ƒöçûšéð þŕöĵéçţ ñáɱé, ŕéþļîéš áñð ţášķ ûþðáţéš. Çáļļš áŕé ƀîļļéð ƀý ţîɱé, îñçļûðîñĝ šéţûþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮OpenAI receives microphone audio, the focused project name and brief replies and task updates. Calls are billed by time, including setup. Spoken requests go straight to your first mate and can start work. Review approvals here in the app.‬`;
+        return `‮GPT-Live can answer independently and decides when to ask your first mate for help. Requests can start work. OpenAI receives audio, the focused project name, replies and task updates. Calls are billed by time, including setup.‬`;
     }
-    return `OpenAI receives microphone audio, the focused project name and brief replies and task updates. Calls are billed by time, including setup. Spoken requests go straight to your first mate and can start work. Review approvals here in the app.`;
+    return `GPT-Live can answer independently and decides when to ask your first mate for help. Requests can start work. OpenAI receives audio, the focused project name, replies and task updates. Calls are billed by time, including setup.`;
+  }
+  function shellLiveDirectConsent() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تصل كل عبارة إلى المساعد الأول كرسالة مكتوبة. يمكنه مراجعة مشاريعك وبدء العمل. تتقاضى OpenAI رسومًا للصوت وتتلقى الصوت والردود وتحديثات المهام المرتبطة. وافق على الإجراءات في التطبيق.`;
+      case "de":
+        return `Jede Äußerung geht wie eine getippte Nachricht an den ersten Offizier. Er kann deine Projekte prüfen und Arbeit starten. OpenAI berechnet die Sprachnutzung und erhält Audio, Antworten und zugehörige Aufgabenmeldungen. Freigaben erfolgen in der App.`;
+      case "es":
+        return `Cada intervención llega al primer oficial como un mensaje escrito. Puede consultar proyectos e iniciar tareas. OpenAI cobra por la voz y recibe el audio, las respuestas y las novedades de tareas vinculadas. Aprueba las acciones en la aplicación.`;
+      case "fr":
+        return `Chaque intervention parvient au second comme un message écrit. Il peut consulter vos projets et lancer des tâches. OpenAI facture la voix et reçoit le son, les réponses et les mises à jour associées. Validez les actions dans l’application.`;
+      case "ja":
+        return `発言は毎回、入力したメッセージと同様に一等航海士に届きます。プロジェクトの確認や作業の開始が可能です。音声機能は有料で、音声、返答、関連タスクの進捗が OpenAI に送信されます。承認はアプリで行ってください。`;
+      case "ko":
+        return `말할 때마다 입력한 메시지처럼 일등 항해사에게 전달됩니다. 프로젝트를 확인하고 작업을 시작할 수 있습니다. 음성 사용은 유료이며 음성, 답변 및 관련 작업 소식이 OpenAI로 전송됩니다. 앱에서 승인하세요.`;
+      case "pt-BR":
+        return `Cada fala chega ao imediato como uma mensagem digitada. Ele pode consultar projetos e iniciar tarefas. A OpenAI cobra pelo uso de voz e recebe o áudio, as respostas e atualizações das tarefas vinculadas. Aprove as ações no app.`;
+      case "ru":
+        return `Каждая реплика поступает старпому как текстовое сообщение. Он может проверить проекты и запустить работу. OpenAI взимает плату за голос и получает звук, ответы и новости связанных задач. Подтверждайте действия в приложении.`;
+      case "vi":
+        return `Mỗi lượt nói được gửi đến thuyền phó như tin nhắn đã nhập. Thuyền phó có thể kiểm tra dự án và bắt đầu công việc. OpenAI tính phí giọng nói và nhận âm thanh, câu trả lời cùng tiến độ công việc liên quan. Hãy duyệt trong ứng dụng.`;
+      case "zh-Hans":
+        return `每次发言都会像文字消息一样发送给大副。大副可以查看项目并开始工作。OpenAI 会对语音服务收费，并接收音频、回复和相关任务进度。请在应用中审批。`;
+      case "zh-Hant":
+        return `每次發言都會像文字訊息一樣傳送給大副。大副可以查看專案並開始工作。OpenAI 會收取語音服務費用，並接收音訊、回覆和相關任務進度。請在應用程式內核准。`;
+      case "en-XA":
+        return `[Éṽéŕý šþöķéñ ţûŕñ ĝöéš ţö ýöûŕ ƒîŕšţ ɱáţé ļîķé á ţýþéð ɱéššáĝé. Îţ çáñ çĥéçķ ýöûŕ þŕöĵéçţš áñð šţáŕţ ŵöŕķ. ÖþéñÅÎ ƀîļļš ƒöŕ ṽöîçé áñð ŕéçéîṽéš ýöûŕ áûðîö, ŕéþļîéš áñð ļîñķéð ţášķ ûþðáţéš. Ûšé ţĥé áþþ ƒöŕ áþþŕöṽáļš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Every spoken turn goes to your first mate like a typed message. It can check your projects and start work. OpenAI bills for voice and receives your audio, replies and linked task updates. Use the app for approvals.‬`;
+    }
+    return `Every spoken turn goes to your first mate like a typed message. It can check your projects and start work. OpenAI bills for voice and receives your audio, replies and linked task updates. Use the app for approvals.`;
   }
   function shellLiveEnd() {
     switch (currentLanguage()) {
@@ -193418,36 +193480,67 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Delivery unconfirmed. Check the conversation before retrying.`;
   }
+  function shellLiveFirstMate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المساعد الأول`;
+      case "de":
+        return `Erster Offizier`;
+      case "es":
+        return `Primer oficial`;
+      case "fr":
+        return `Second`;
+      case "ja":
+        return `一等航海士`;
+      case "ko":
+        return `일등 항해사`;
+      case "pt-BR":
+        return `Imediato`;
+      case "ru":
+        return `Старпом`;
+      case "vi":
+        return `Thuyền phó`;
+      case "zh-Hans":
+        return `大副`;
+      case "zh-Hant":
+        return `大副`;
+      case "en-XA":
+        return `[Ƒîŕšţ ɱáţé ~~~~]`;
+      case "ar-XB":
+        return `‮First mate‬`;
+    }
+    return `First mate`;
+  }
   function shellLiveKey() {
     switch (currentLanguage()) {
       case "ar":
-        return `أعد التشغيل باستخدام start-live.sh ومفتاح OpenAI API صالح. تحقق من إمكانية الوصول إلى GPT-Live 1.1.`;
+        return `تحقق من مفتاح OpenAI API وإمكانية الوصول إلى نموذج الصوت ثم أعد التشغيل.`;
       case "de":
-        return `Starte mit start-live.sh und einem gültigen OpenAI-API-Schlüssel neu. Prüfe den Zugriff auf GPT-Live 1.1.`;
+        return `Prüfe den OpenAI-API-Schlüssel und den Zugriff auf das Sprachmodell und starte neu.`;
       case "es":
-        return `Reinicia con start-live.sh y una clave válida de la API de OpenAI. Comprueba el acceso a GPT-Live 1.1.`;
+        return `Comprueba la clave de API de OpenAI y el acceso al modelo de voz. Reinicia la aplicación.`;
       case "fr":
-        return `Relancez avec start-live.sh et une clé API OpenAI valide. Vérifiez l’accès à GPT-Live 1.1.`;
+        return `Vérifiez votre clé API OpenAI et l’accès au modèle vocal, puis redémarrez.`;
       case "ja":
-        return `有効な OpenAI API キーを使って start-live.sh で再起動してください。GPT-Live 1.1 の利用権限を確認してください。`;
+        return `OpenAI API キーと音声モデルへのアクセスを確認して再起動してください。`;
       case "ko":
-        return `유효한 OpenAI API 키로 start-live.sh를 다시 실행하세요. GPT-Live 1.1 접근 권한을 확인하세요.`;
+        return `OpenAI API 키와 음성 모델 접근 권한을 확인하고 다시 시작하세요.`;
       case "pt-BR":
-        return `Reinicie com start-live.sh e uma chave válida da API da OpenAI. Verifique o acesso ao GPT-Live 1.1.`;
+        return `Confira a chave da API da OpenAI e o acesso ao modelo de voz. Reinicie o app.`;
       case "ru":
-        return `Перезапустите через start-live.sh с действующим ключом API OpenAI. Проверьте доступ к GPT-Live 1.1.`;
+        return `Проверьте ключ API OpenAI и доступ к голосовой модели и перезапустите приложение.`;
       case "vi":
-        return `Khởi động lại bằng start-live.sh với khóa API OpenAI hợp lệ. Kiểm tra quyền truy cập GPT-Live 1.1.`;
+        return `Kiểm tra khóa API OpenAI và quyền truy cập mô hình giọng nói rồi khởi động lại.`;
       case "zh-Hans":
-        return `请使用有效的 OpenAI API 密钥通过 start-live.sh 重新启动，并检查 GPT-Live 1.1 的访问权限。`;
+        return `请检查 OpenAI API 密钥及语音模型的访问权限，然后重新启动。`;
       case "zh-Hant":
-        return `請使用有效的 OpenAI API 金鑰透過 start-live.sh 重新啟動，並檢查 GPT-Live 1.1 的存取權限。`;
+        return `請檢查 OpenAI API 金鑰及語音模型的存取權限，然後重新啟動。`;
       case "en-XA":
-        return `[Ŕéšţáŕţ ŵîţĥ á ṽáļîð ÖþéñÅÎ ÅÞÎ ķéý ûšîñĝ šţáŕţ-ļîṽé.šĥ. Çĥéçķ áççéšš ţö ĜÞŢ-Ļîṽé 1.1. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çĥéçķ ýöûŕ ÖþéñÅÎ ÅÞÎ ķéý áñð áççéšš ţö ţĥé šéļéçţéð ṽöîçé ɱöðéļ, ţĥéñ ŕéšţáŕţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Restart with a valid OpenAI API key using start-live.sh. Check access to GPT-Live 1.1.‬`;
+        return `‮Check your OpenAI API key and access to the selected voice model, then restart.‬`;
     }
-    return `Restart with a valid OpenAI API key using start-live.sh. Check access to GPT-Live 1.1.`;
+    return `Check your OpenAI API key and access to the selected voice model, then restart.`;
   }
   function shellLiveListening() {
     switch (currentLanguage()) {
@@ -193638,33 +193731,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function shellLiveTalk() {
     switch (currentLanguage()) {
       case "ar":
-        return `التحدث مع GPT-Live`;
+        return `التحدث مع Infinitary`;
       case "de":
-        return `Mit GPT-Live sprechen`;
+        return `Mit Infinitary sprechen`;
       case "es":
-        return `Hablar con GPT-Live`;
+        return `Hablar con Infinitary`;
       case "fr":
-        return `Parler avec GPT-Live`;
+        return `Parler à Infinitary`;
       case "ja":
-        return `GPT-Live と話す`;
+        return `Infinitary と話す`;
       case "ko":
-        return `GPT-Live와 대화하기`;
+        return `Infinitary와 대화하기`;
       case "pt-BR":
-        return `Falar com GPT-Live`;
+        return `Falar com Infinitary`;
       case "ru":
-        return `Поговорить с GPT-Live`;
+        return `Поговорить с Infinitary`;
       case "vi":
-        return `Trò chuyện với GPT-Live`;
+        return `Nói chuyện với Infinitary`;
       case "zh-Hans":
-        return `与 GPT-Live 交谈`;
+        return `与 Infinitary 交谈`;
       case "zh-Hant":
-        return `與 GPT-Live 交談`;
+        return `與 Infinitary 交談`;
       case "en-XA":
-        return `[Ţáļķ ŵîţĥ ĜÞŢ-Ļîṽé ~~~~~~]`;
+        return `[Ţáļķ ţö Îñƒîñîţáŕý ~~~~~~]`;
       case "ar-XB":
-        return `‮Talk with GPT-Live‬`;
+        return `‮Talk to Infinitary‬`;
     }
-    return `Talk with GPT-Live`;
+    return `Talk to Infinitary`;
   }
   function shellLiveUnmute() {
     switch (currentLanguage()) {
@@ -217690,11 +217783,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellLastTurnRevertedUnread,
     shellLastTurnWorking,
     shellLiveAdd,
+    shellLiveAudioFailed,
     shellLiveConsent,
+    shellLiveDirectConsent,
     shellLiveEnd,
     shellLiveEnded,
     shellLiveError,
     shellLiveFailed,
+    shellLiveFirstMate,
     shellLiveKey,
     shellLiveListening,
     shellLiveMissing,
@@ -223792,11 +223888,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellLastTurnRevertedUnread": [],
     "shellLastTurnWorking": [],
     "shellLiveAdd": [],
+    "shellLiveAudioFailed": [],
     "shellLiveConsent": [],
+    "shellLiveDirectConsent": [],
     "shellLiveEnd": [],
     "shellLiveEnded": [],
     "shellLiveError": [],
     "shellLiveFailed": [],
+    "shellLiveFirstMate": [],
     "shellLiveKey": [],
     "shellLiveListening": [],
     "shellLiveMissing": [],

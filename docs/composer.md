@@ -352,20 +352,32 @@ A home lists `sent-files` before a view gets `files` and `words` on a thread lin
 
 ## Voice
 
-The desktop fork offers a paid GPT-Live call when Dictation is on and the first mate is available.
+The desktop fork offers two paid voice modes when Dictation is on and the first mate is available.
 The waveform opens a consent dialog.
 Once accepted, the call lives in the main message box with captions, elapsed time, mute and hang-up.
 Tab reaches the controls while the composer, project picker and cards remain usable.
 The desktop main process takes the dedicated API key out of the environment at startup.
 Only its availability and the WebRTC answer or a bounded error reach the window through host channels.
 The mic sends audio directly to OpenAI.
-The call includes the focused project name, short first mate replies and updates from linked work.
-Mute disables the input track without ending billing.
+Both modes can send first mate replies and linked task updates to OpenAI.
+Mute disables the input track without ending the connection.
 
+**First mate** is the default on every call.
+The desktop exchanges an SDP offer at the Realtime calls endpoint using `gpt-realtime-2.1-mini`, `gpt-transcribe` and semantic voice activity detection.
+The window checks that automatic replies are disabled before enabling dispatch.
+Each completed microphone transcript is an independent message even if no delegation event arrives.
+The window captures the target when speech begins, orders final transcripts by turn, ignores duplicate item IDs and drops pending turns at hang-up.
+Only first mate replies and linked task updates request audio playback with a separate text input.
+The full reply remains in the conversation.
+The playback request takes up to 1,500 UTF-16 code units of reply text.
+The first mate controls tool use as for any other message.
+A successful submission does not guarantee that it looked up a particular source.
+
+**GPT-Live 1.1** can answer on its own and receives the focused project name.
 The voice model chooses when to delegate.
 A client delegation identifies a request and a time, so the window collects new microphone fragments through that point with a short allowance for late captions.
-It never submits assistant captions or treats model output as a command.
 Each delegation ID is consumed once per call.
+Neither mode submits assistant captions or treats voice output as a command.
 A missing transcript, a changed target, or a closed message gate does not cause a retry.
 Spoken requests use the same conversation send and project, task and card hints as typed messages, with no attachments, replacement or draft changes.
 They can start work immediately.
@@ -374,12 +386,12 @@ The window matches a pending spoken request to its new user turn receipt by text
 A task update goes back to the call only when the task record links to a voice ask.
 A receipt confirms delivery, never completion.
 
-Ending the call detaches the event listeners, discards pending delegations, stops capture, sends `session.close` on an established connection and allows up to five seconds for final captions.
+Ending the call detaches the event listeners, discards pending delegations, stops capture, closes a direct connection immediately, or sends `session.close` on an established GPT-Live connection and allows up to five seconds for final captions.
 Hiding the window ends capture.
 Leaving home or turning Dictation off closes the call.
 Already submitted work continues normally.
 Captions stay in memory until dismissed.
-Add to draft is offered only if no delegation was attempted, to avoid sending work twice.
+Add to draft is offered only in GPT-Live mode if no delegation was attempted, to avoid sending work twice.
 Local dictation below remains separate.
 
 Settings → General has one **Dictation** row: the key button, then the switch.

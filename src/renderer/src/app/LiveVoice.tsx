@@ -1,4 +1,5 @@
 import * as m from "@shared/i18n/messages.generated";
+import type { VoiceMode } from "@shared/voice";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "../design/core/Button";
 import { ConsentDialog } from "../design/core/ConsentDialog";
@@ -47,6 +48,9 @@ function duration(seconds: number) {
 /** Consent is modal. The actual call is a row inside the composer so the
  * normal keyboard, stage, project picker, card actions and draft remain usable. */
 export function LiveVoice() {
+  const [mode, setMode] = useState<VoiceMode>("firstmate");
+  const direct = mode === "firstmate";
+  const [audioError, setAudioError] = useState(false);
   const [phase, setPhase] = useState<LivePhase | "check" | "ready">("check");
   const [seconds, setSeconds] = useState(0);
   const [muted, setMuted] = useState(false);
@@ -98,7 +102,9 @@ export function LiveVoice() {
   function start() {
     if (phase !== "ready" || stop.current) return;
     setPhase("connecting");
-    stop.current = connectLive(window.infinitary.voice.liveOffer, {
+    stop.current = connectLive((sdp) => window.infinitary.voice.liveOffer(sdp, mode), {
+      mode,
+      playbackFailed: () => setAudioError(true),
       phase: setPhase,
       microphone: (control) => {
         mute.current = control;
@@ -107,56 +113,99 @@ export function LiveVoice() {
         const id = crypto.randomUUID();
         setCaptions((rows) => {
           const last = rows.at(-1);
-          if (last?.speaker === speaker)
+          if (!direct && last?.speaker === speaker)
             return [...rows.slice(0, -1), { ...last, text: last.text + delta }];
           return [...rows, { id, speaker, text: delta }];
         });
       },
       bridge: (update) =>
-        liveBridge(update, {
-          target() {
-            const dest = messageTarget(useShellStore.getState());
-            return (words) => {
-              const state = useShellStore.getState();
-              if (
-                document.querySelector('[aria-modal="true"]') ||
-                JSON.stringify(messageTarget(state)) !== JSON.stringify(dest)
-              )
-                return;
-              const sent = sendLiveMessage(state, words, dest);
-              if (sent) {
-                useShellStore.setState((s) => ({ submitted: s.submitted + 1 }));
-                state.markFirstTurn();
-              }
-              return sent;
-            };
+        liveBridge(
+          update,
+          {
+            target() {
+              const dest = messageTarget(useShellStore.getState());
+              return (words) => {
+                const state = useShellStore.getState();
+                if (
+                  document.querySelector('[aria-modal="true"]') ||
+                  JSON.stringify(messageTarget(state)) !== JSON.stringify(dest)
+                )
+                  return;
+                const sent = sendLiveMessage(state, words, dest);
+                if (sent) {
+                  useShellStore.setState((s) => ({ submitted: s.submitted + 1 }));
+                  state.markFirstTurn();
+                }
+                return sent;
+              };
+            },
+            onEvent: (listen) => window.infinitary.events.on(listen),
+            taskAsks: async (taskId) => (await window.infinitary.tasks.detail(taskId)).asks,
+            feedback: setFeedback,
+            project: (report) => {
+              const read = () => {
+                const { focus, projectNames } = projectFocus.state();
+                report(focus ? (projectNames.get(focus) ?? null) : null);
+              };
+              const unwatch = projectFocus.subscribe(read);
+              read();
+              return unwatch;
+            },
           },
-          onEvent: (listen) => window.infinitary.events.on(listen),
-          taskAsks: async (taskId) => (await window.infinitary.tasks.detail(taskId)).asks,
-          feedback: setFeedback,
-          project: (report) => {
-            const read = () => {
-              const { focus, projectNames } = projectFocus.state();
-              report(focus ? (projectNames.get(focus) ?? null) : null);
-            };
-            const unwatch = projectFocus.subscribe(read);
-            read();
-            return unwatch;
-          },
-        }),
+          direct,
+        ),
     });
   }
 
   if (phase === "check" || phase === "ready")
     return (
       <ConsentDialog
-        title={MODEL}
-        facts={[[m.shellConversationHeading(), m.shellLiveConsent()]]}
+        title={m.shellLiveTalk()}
+        facts={[
+          [
+            direct ? m.shellLiveFirstMate() : MODEL,
+            direct ? m.shellLiveDirectConsent() : m.shellLiveConsent(),
+          ],
+        ]}
         act={m.shellLiveStart()}
         actDisabled={phase === "check"}
         onClose={close}
         onAct={start}
-      />
+      >
+        <fieldset
+          aria-label={m.shellConversationHeading()}
+          style={{
+            display: "flex",
+            gap: "var(--space-2)",
+            flexWrap: "wrap",
+            border: 0,
+            margin: 0,
+            padding: 0,
+          }}
+        >
+          {(["firstmate", "live"] as const).map((value) => (
+            <Button
+              key={value}
+              type="button"
+              size="sm"
+              aria-pressed={mode === value}
+              variant={mode === value ? "secondary" : "ghost"}
+              style={
+                mode === value
+                  ? {
+                      background: "var(--accent-dim)",
+                      color: "var(--accent)",
+                      borderColor: "var(--accent)",
+                    }
+                  : {}
+              }
+              onClick={() => setMode(value)}
+            >
+              {value === "firstmate" ? m.shellLiveFirstMate() : MODEL}
+            </Button>
+          ))}
+        </fieldset>
+      </ConsentDialog>
     );
 
   const active = phase === "connecting" || phase === "live" || phase === "closing";
@@ -178,10 +227,11 @@ export function LiveVoice() {
       missing: m.shellLiveMissing(),
     }[feedback];
   const latest = captions.at(-1);
-  const label = (speaker: string) => (speaker === "user" ? m.planStepYou() : MODEL);
+  const label = (speaker: string) =>
+    speaker === "user" ? m.planStepYou() : direct ? m.shellLiveFirstMate() : MODEL;
   // Never offer a second send of a call that may already have started work.
   const draft =
-    !active && !feedback
+    !direct && !active && !feedback
       ? captions
           .filter((c) => c.speaker === "user")
           .map((c) => c.text.trim())
@@ -212,7 +262,10 @@ export function LiveVoice() {
           }}
         >
           <Wave />
-          <span role="status">{status}</span>
+          <span role="status">
+            {phase === "live" && direct ? <>{m.shellLiveFirstMate()} · </> : null}
+            {status}
+          </span>
         </span>
         {phase === "live" && (
           <span style={{ fontFamily: "var(--font-mono)" }}>{duration(seconds)}</span>
@@ -263,6 +316,7 @@ export function LiveVoice() {
           {active ? m.shellLiveEnd() : m.shellVoiceClose()}
         </Button>
       </div>
+      {audioError && <div role="status">{m.shellLiveAudioFailed()}</div>}
       {notice && (
         <div
           role="status"

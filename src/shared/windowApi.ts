@@ -236,6 +236,7 @@ import type {
   MicAccess,
   RecognizerPlace,
   VoiceDownloadProgress,
+  VoiceMode,
   VoiceStatus,
 } from "./voice";
 import type { SearchService, WebSearchAdded, WebSearchRow, WebSearchView } from "./webSearch";
@@ -1246,7 +1247,7 @@ export type FirstmateApi = {
   };
   voice: {
     liveReady: () => Promise<boolean>;
-    liveOffer: (sdp: string) => Promise<LiveAnswer>;
+    liveOffer: (sdp: string, mode: VoiceMode) => Promise<LiveAnswer>;
     status: () => Promise<VoiceStatus>;
     ensureModel: () => Promise<{ ok: true }>;
     micAccess: () => Promise<{ access: MicAccess }>;

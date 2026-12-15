@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+export const voiceModeSchema = z.enum(["firstmate", "live"]);
+export type VoiceMode = z.infer<typeof voiceModeSchema>;
+
 export const liveAnswerSchema = z.union([
   z.object({ sdp: z.string().min(1).max(65536) }),
   z.object({ error: z.enum(["key", "connection"]) }),

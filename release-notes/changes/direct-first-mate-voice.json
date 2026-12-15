@@ -1,0 +1,13 @@
+{
+  "entries": [{
+    "id": "direct-first-mate-voice",
+    "kind": "improvement",
+    "area": "message-box",
+    "title": "Ask your first mate directly by voice",
+    "body": "First mate is now the default voice mode. Every spoken turn reaches the same first mate as a typed message and can start work. Hear replies while you keep using the app. Choose GPT-Live for an independent conversation.",
+    "noPicture": "The desktop fork documents both choices in its launch instructions.",
+    "noDocsSite": "The two voice modes ship only in this desktop fork.",
+    "provenance": { "origin": "change" }
+  }],
+  "exclusions": []
+}

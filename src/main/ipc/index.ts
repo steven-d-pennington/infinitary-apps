@@ -652,8 +652,8 @@ export function registerIpc(options: IpcOptions): void {
   handleInvoke("inf:frames:focused", rendererSource, (event) => focusedFrameName(event.sender));
 
   handleInvoke("inf:voice:live-ready", rendererSource, () => liveReady());
-  handleInvoke("inf:voice:live-offer", rendererSource, (_event, sdp) =>
-    shell.dictationEnabled() ? startLiveSession(sdp) : { error: "connection" as const },
+  handleInvoke("inf:voice:live-offer", rendererSource, (_event, sdp, mode) =>
+    shell.dictationEnabled() ? startLiveSession(sdp, mode) : { error: "connection" as const },
   );
 
   // Whether macOS lets this app use the microphone, for the line under the

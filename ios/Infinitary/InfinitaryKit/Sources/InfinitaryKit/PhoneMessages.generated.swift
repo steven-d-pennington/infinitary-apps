@@ -6855,11 +6855,14 @@ public enum PhoneMessages {
     public static func `shellLastTurnRevertedUnread`() -> String { PhoneWords.format("shellLastTurnRevertedUnread", []) }
     public static func `shellLastTurnWorking`() -> String { PhoneWords.format("shellLastTurnWorking", []) }
     public static func `shellLiveAdd`() -> String { PhoneWords.format("shellLiveAdd", []) }
+    public static func `shellLiveAudioFailed`() -> String { PhoneWords.format("shellLiveAudioFailed", []) }
     public static func `shellLiveConsent`() -> String { PhoneWords.format("shellLiveConsent", []) }
+    public static func `shellLiveDirectConsent`() -> String { PhoneWords.format("shellLiveDirectConsent", []) }
     public static func `shellLiveEnd`() -> String { PhoneWords.format("shellLiveEnd", []) }
     public static func `shellLiveEnded`() -> String { PhoneWords.format("shellLiveEnded", []) }
     public static func `shellLiveError`() -> String { PhoneWords.format("shellLiveError", []) }
     public static func `shellLiveFailed`() -> String { PhoneWords.format("shellLiveFailed", []) }
+    public static func `shellLiveFirstMate`() -> String { PhoneWords.format("shellLiveFirstMate", []) }
     public static func `shellLiveKey`() -> String { PhoneWords.format("shellLiveKey", []) }
     public static func `shellLiveListening`() -> String { PhoneWords.format("shellLiveListening", []) }
     public static func `shellLiveMissing`() -> String { PhoneWords.format("shellLiveMissing", []) }
@@ -14277,11 +14280,14 @@ extension PhoneWords {
         "shellLastTurnRevertedUnread": [],
         "shellLastTurnWorking": [],
         "shellLiveAdd": [],
+        "shellLiveAudioFailed": [],
         "shellLiveConsent": [],
+        "shellLiveDirectConsent": [],
         "shellLiveEnd": [],
         "shellLiveEnded": [],
         "shellLiveError": [],
         "shellLiveFailed": [],
+        "shellLiveFirstMate": [],
         "shellLiveKey": [],
         "shellLiveListening": [],
         "shellLiveMissing": [],
